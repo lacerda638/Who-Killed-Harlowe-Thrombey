@@ -948,7 +948,9 @@
                 bh: "Back to home",
                 cf: "Erase all progress, clues and discovered endings and start over?",
                 cy: "Yes, erase everything",
-                cn: "Cancel"
+                cn: "Cancel",
+                restartConfirm: "Restart the investigation? Your discovered endings will be preserved.",
+                newConfirm: "Start a new investigation? Your discovered endings will be preserved."
             },
 
             pt: {
@@ -972,7 +974,9 @@
                 bh: "Voltar ao início",
                 cf: "Apagar todo o progresso, pistas e finais descobertos e começar de novo?",
                 cy: "Sim, apagar tudo",
-                cn: "Cancelar"
+                cn: "Cancelar",
+                restartConfirm: "Deseja reiniciar a investigação? Seus finais descobertos serão preservados.",
+                newConfirm: "Deseja começar uma nova investigação? Seus finais descobertos serão preservados."
             }
         };
 
@@ -1180,7 +1184,10 @@
             }
         };
 
-        $("rs").onclick = () => ask(() => wipe("game"));
+        $("rs").onclick = () => ask(
+            () => wipe("game"),
+            HM[S.lang].restartConfirm
+        );
 
         $("nb").onclick = () => $("dr").classList.toggle("open");
         $("cl").onclick = () => $("dr").classList.remove("open");
@@ -1213,10 +1220,10 @@
             scrollTo(0, 0);
         };
 
-        function ask(cb) {
+        function ask(cb, message) {
             const H = HM[S.lang];
 
-            $("dq").textContent = H.cf;
+            $("dq").textContent = message || H.cf;
             $("dy").textContent = H.cy;
             $("dn").textContent = H.cn;
 
@@ -1390,7 +1397,10 @@
 
             $("hn").onclick = () => {
                 if (cont) {
-                    ask(() => wipe("game"));
+                    ask(
+                        () => wipe("game"),
+                        HM[S.lang].newConfirm
+                    );
                 } else {
                     S.view = "game";
 
