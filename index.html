@@ -1165,7 +1165,7 @@
             if ($("ra")) {
                 $("ra").onclick = () => ask(() => {
                     $("dr").classList.remove("open");
-                    wipe(S.view);
+                    wipe(S.view, true);
                 });
             }
         }
@@ -1232,12 +1232,14 @@
             };
         }
 
-        function wipe(v) {
+        function wipe(v, eraseEndings = false) {
+            const savedEndings = eraseEndings ? [] : [...S.en];
+
             S = {
                 id: "s0",
                 h: [],
                 cl: [],
-                en: [],
+                en: savedEndings,
                 lang: S.lang,
                 theme: S.theme,
                 tab: 0,
