@@ -1,180 +1,1429 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Who Killed Harlowe Thrombey?</title>
-<style>
-:root{--bg:#e8dbbd;--card:#f4ead0;--ink:#2a2118;--mut:#6b5a43;--acc:#8b1e1e;--line:#b9a47c;color-scheme:light}
-:root[data-theme=dark]{--bg:#1d1812;--card:#2a2319;--ink:#eadcc0;--mut:#a8977a;--acc:#d9695f;--line:#5a4b35;color-scheme:dark}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#1d1812;--card:#2a2319;--ink:#eadcc0;--mut:#a8977a;--acc:#d9695f;--line:#5a4b35;color-scheme:dark}}
-:root[data-theme=dark] body{background-image:radial-gradient(rgba(255,230,180,.05) 1px,transparent 1px)}
-:root[data-theme=dark] header{background:#0f0c08;color:#eadcc0;border-bottom:2px solid var(--line)}
-:root[data-theme=dark] .tb{color:#eadcc0;border-color:#eadcc0}
-:root[data-theme=dark] .tb.on{background:#eadcc0;color:#1d1812}
-*{box-sizing:border-box}html,body{margin:0;min-height:100dvh}
-body{background:var(--bg);background-image:radial-gradient(rgba(90,60,20,.07) 1px,transparent 1px);background-size:4px 4px;color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-header{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-header h1{font:700 15px "Courier New",monospace;margin:0;letter-spacing:.5px;flex:1 1 100%}
-.bar{display:flex;gap:6px;flex-wrap:wrap;width:100%}
-button{font:inherit;cursor:pointer;min-height:46px;border-radius:6px;transition:transform .15s,background .2s}
-.tb{flex:1;background:transparent;color:var(--bg);border:1px solid var(--bg);font:600 14px "Courier New",monospace;padding:0 8px}
-.tb:active,.ch:active{transform:scale(.97)}.tb.on{background:var(--bg);color:var(--ink)}
-main{max-width:720px;margin:0 auto;padding:16px 14px 40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px;box-shadow:3px 3px 0 var(--line);animation:in .5s ease both}
-.pg{display:inline-block;font:12px "Courier New",monospace;border:1px solid var(--mut);color:var(--mut);padding:1px 8px;border-radius:3px;margin-bottom:8px}
-.badge{display:inline-block;font:700 13px "Courier New",monospace;padding:3px 10px;border-radius:3px;color:#fff;margin:0 0 8px 6px;text-transform:uppercase}
-.S{background:#2f6b3a}.R{background:#9a6a12}.C{background:#4a4a7a}.F{background:var(--acc)}
-.card p{margin:.4em 0 1em;animation:in .7s ease both}
-.clue{font:14px "Courier New",monospace;background:rgba(139,30,30,.1);border-left:4px solid var(--acc);padding:6px 10px;margin:6px 0}
-.ch{display:block;width:100%;text-align:left;margin:10px 0 0;padding:10px 14px;background:var(--bg);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
-.ch:hover{background:var(--ink);color:var(--bg)}
-#dr{position:fixed;inset:auto 0 0 0;max-height:80dvh;background:var(--card);border-top:3px solid var(--ink);transform:translateY(105%);transition:transform .3s;z-index:9;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 14px);overflow:auto;border-radius:14px 14px 0 0}
-#dr.open{transform:none}
-.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-size:14px}.tabs button.on{background:var(--ink);color:var(--bg)}
-.it{padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.4}.it b{font-family:"Courier New",monospace}.dim{opacity:.45}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:480px){body{font-size:17px}}
-body.home .gb{display:none}
-#cl{position:sticky;bottom:0;width:100%;margin-top:10px;min-height:48px;background:var(--ink);color:var(--bg);border:2px solid var(--ink);font:700 15px "Courier New",monospace}
-#dlg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
-#dlg[hidden]{display:none}
-#dlg .box{background:var(--card);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--acc);padding:18px;max-width:420px;width:100%;animation:in .25s ease both}
-#dlg .ch{text-align:center;font-weight:700}
-#dlg #dy{background:var(--acc);color:#fff;border-color:var(--acc)}
-.hero{text-align:center;padding:26px 18px}
-.stamp{display:inline-block;font:700 14px "Courier New",monospace;letter-spacing:3px;color:var(--acc);border:3px double var(--acc);padding:4px 14px;transform:rotate(-3deg);margin-bottom:14px;text-transform:uppercase}
-.hero h2{font:700 clamp(28px,8vw,44px)/1.1 Georgia,serif;margin:.2em 0;text-transform:uppercase;letter-spacing:1px}
-.sub{font-style:italic;color:var(--mut);margin:.4em 0}
-.rule{height:4px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin:16px 0}
-.big{text-align:center;font-weight:700;font-size:19px;min-height:54px}
-.hero .ch{text-align:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
-.chips .badge{margin:0;font-size:12px}
-.prog{height:12px;border:2px solid var(--ink);margin:12px 0}.prog i{display:block;height:100%;background:var(--acc);transition:width .6s}
-.how{font-size:16px;text-align:left;border-left:4px solid var(--acc);padding:6px 12px;margin-top:12px;background:rgba(139,30,30,.08)}
-</style></head><body>
-<header><h1 id="ti"></h1><div class="bar">
-<button class="tb gb" id="hm"></button><button class="tb gb" id="bk"></button><button class="tb gb" id="rs"></button><button class="tb gb" id="nb"></button>
-<button class="tb" id="th"></button><button class="tb" id="le">EN</button><button class="tb" id="lp">PT</button></div></header>
-<main id="m"></main>
-<div id="dlg" hidden role="dialog" aria-modal="true"><div class="box"><p id="dq" style="margin-top:0"></p><button class="ch" id="dy"></button><button class="ch" id="dn"></button></div></div>
-<div id="dr"><div class="tabs" id="tb"></div><div id="tc"></div><button class="tb" style="width:100%;margin-top:10px;background:var(--ink)" id="cl"></button></div>
-<script>
-const tr={en:{ti:"WHO KILLED HARLOWE THROMBEY?",bk:"Step Back",rs:"Restart",nb:"Notebook",cl:"Close",t:["Clues","Dossier","Endings"],new:"New clue: ",pg:"p.",ty:{S:"Case Solved",R:"Outsmarted / Rival Solved",C:"Captured / Arrested",F:"Fatal / Tragic / Unsolved"},none:"Nothing yet.",rst:"Erase all progress & endings",cf:"Erase everything?",found:"Endings found: "},
-pt:{ti:"QUEM MATOU HARLOWE THROMBEY?",bk:"Voltar",rs:"Reiniciar",nb:"Caderno",cl:"Fechar",t:["Pistas","Dossiê","Finais"],new:"Nova pista: ",pg:"p.",ty:{S:"Caso Resolvido",R:"Superado / Rival Resolveu",C:"Capturado / Preso",F:"Fatal / Trágico / Sem Solução"},none:"Nada ainda.",rst:"Apagar progresso e finais",cf:"Apagar tudo?",found:"Finais descobertos: "}};
-const CL={ars:["Jenkins keeps arsenic in the greenhouse for spraying trees.","Jenkins guarda arsênico na estufa para pulverizar árvores."],br:["Arsenic was poured into Harlowe’s brandy bottle between 8:00 and 9:00 p.m.","Arsênico foi despejado na garrafa de conhaque de Harlowe entre 20h e 21h."],dy:["Dying words: “I’ve been poisoned... It... it... was...” Robert claims: “It was Jane.”","Últimas palavras: “Fui envenenado... Foi... foi...” Robert diz: “Foi Jane.”"],al:["Chartwell & Robert: game room all evening. Jane & Angela each say the other left the music room.","Chartwell e Robert: sala de jogos a noite toda. Jane e Angela dizem que a outra saiu da sala de música."],gh:["Greenhouse door gouged by large pointed shears; small bottle missing from top shelf.","Porta da estufa arranhada por tesouras grandes e pontudas; frasco pequeno sumiu da prateleira."],pr:["Another man’s thumb & fingerprint on the rat poison bottle by the arsenic spot.","Polegar e digital de outro homem no frasco de veneno de rato junto ao arsênico."],sh:["Garden shears hidden under the seat of Chartwell’s car (Jenny says the bearded man did it).","Tesoura de jardim escondida sob o banco do carro de Chartwell (Jenny diz que foi o homem barbudo)."],bo:["Torn-label arsenic bottle found in the shrubbery; Jenkins identifies it.","Frasco de arsênico com rótulo rasgado achado no arbusto; Jenkins o identifica."],fa:["“Falcon” offered Jenkins money to murder Harlowe; Jenkins refused. Raincoat, hat, nose like an eagle’s beak.","“Falcon” ofereceu dinheiro a Jenkins para matar Harlowe; ele recusou. Capa, chapéu, nariz de águia."],ke:["John J. Keane alias Henry Hawk: two bribery convictions, one robbery. Top floor, six-story building.","John J. Keane, vulgo Henry Hawk: duas condenações por suborno, uma por roubo. Último andar de prédio de seis."],wi:["Harlowe’s will splits his fortune equally among Jane, Angela and Chartwell—unless a murderer is caught.","O testamento divide a fortuna entre Jane, Angela e Chartwell — a menos que um assassino seja pego."],fo:["The letter to Richard Kent is a very clever forgery meant to frame Jane.","A carta a Richard Kent é uma falsificação muito esperta para incriminar Jane."],de:["Angela’s dentist alibi (5–6 p.m., Springdale) is confirmed.","O álibi do dentista de Angela (17–18h, Springdale) foi confirmado."],pi:["Angela is only a beginner at Moonlight Sonata.","Angela é apenas iniciante em Sonata ao Luar."],lb:["Lab: Jenkins’ prints; Jane’s on a paint can; Robert’s on the rat poison bottle; Chartwell’s on a magnifying glass.","Laboratório: digitais de Jenkins; de Jane numa lata de tinta; de Robert no frasco de veneno de rato; de Chartwell numa lupa."]};
-const CH=[["Harlowe Thrombey","President of Thrombey Plastics; fears for his life.","Presidente da Thrombey Plastics; teme por sua vida."],["Jane Thrombey","His wife, large and round-faced; pianist.","Esposa, grande e de rosto redondo; pianista."],["Dr. Robert Lipscomb","Physician; red sports car; claims Harlowe blamed Jane.","Médico; carro esportivo vermelho; diz que Harlowe culpou Jane."],["Chartwell","Nephew; tall, stoop-shouldered, snoops.","Sobrinho; alto, ombros curvos, bisbilhoteiro."],["Angela","Niece; dark hair, black velvet dress; dentist alibi.","Sobrinha; cabelo escuro, vestido de veludo; álibi do dentista."],["Helga","Shy maid and cook; visits brother Jenkins.","Cozinheira tímida; visita o irmão Jenkins."],["Jenkins","Gardener in hospital; keeps the arsenic.","Jardineiro no hospital; guarda o arsênico."],["Jenny Mudge","Frizzy-haired neighbor detective, very smart.","Vizinha detetive de cabelo crespo, muito esperta."],["Inspector Prufrock","Big man, bushy red mustache; sarcastic.","Homem grande, bigode ruivo; sarcástico."],["John Keane / Falcon","Eagle-beak nose; Eagle Juke Box Company.","Nariz de águia; Eagle Juke Box Company."],["Mr. Gilliam Prem","Jane’s lawyer; gray pin-striped suit.","Advogado de Jane; terno cinza risca de giz."]];
-const SC={};
-// A(id,page,[en,pt],choices[[to,en,pt]],clues,ending[type,en,pt])
-function A(id,p,t,c,k,e){SC[id]={p,t,c:c||[],k:k?k.split(","):[],e}}
-const H=["s101","Back to the case file","Voltar ao arquivo do caso"];
-A("s0","2–12",["A year ago you caught Aunt Marinda’s pearl thief through a beer-bottle fingerprint. Now you carry a magnifying glass, fingerprint kit and cassette recorder; only frizzy-haired Jenny Mudge might be smarter. At 5:00 p.m. Harlowe Thrombey phones: “I hear you have sharp eyes... I think my life is in danger.” He won’t say more by phone.","Há um ano você pegou o ladrão das pérolas da tia Marinda por uma digital numa garrafa. Agora leva lupa, kit de digitais e gravador; só Jenny Mudge, de cabelo crespo, talvez seja mais esperta. Às 17h, Harlowe Thrombey liga: “Dizem que você tem olhos afiados... Acho que minha vida está em perigo.” Ele não diz mais por telefone."],[["s1","Accept his invitation","Aceitar o convite"],["s17","Say you can’t come; you’ll call in a day or so","Dizer que não pode; ligará em um ou dois dias"]]);
-A("s1","13",["On the grounds Thrombey is wary of Jane and rattles the greenhouse door: gardener Jenkins, in hospital, keeps arsenic there. A red sports car brings a trim, bearded man. In the pantry you overhear a woman and girl: Angela snooped in his papers, Chartwell prowls the grounds. Helga (blue-checkered apron) cooks with Jenny Mudge, who leaves at six. In the library Chartwell and Robert join you as the clock strikes; Jane arrives and invites you to dinner.","No jardim Thrombey desconfia de Jane e sacode a porta da estufa: o jardineiro Jenkins, no hospital, guarda arsênico ali. Um carro vermelho traz um homem barbudo. Na despensa você ouve uma mulher e uma menina: Angela mexeu nos papéis, Chartwell ronda o terreno. Helga (avental xadrez azul) cozinha com Jenny Mudge, que sai às seis. Na biblioteca, Chartwell e Robert se juntam a vocês quando o relógio bate; Jane chega e convida para o jantar."],[["s2","Stay for dinner","Ficar para o jantar"],["s17","Decline; talk tomorrow","Recusar; conversar amanhã"]],"ars");
-A("s2","13–16",["Angela arrives late from a Springdale dentist. Helga serves roast beef (Harlowe carves) and leaves to visit Jenkins. At 8:00 Harlowe brings five brandy glasses; all drink but you. The men play pool; Jane plays Moonlight Sonata with Angela in the music room. You browse the library 8:30–8:50. Then a scream: Harlowe falls in the hall and at 9:03 gasps “I’ve been poisoned... It... it... was...” and dies. The brandy bottle in the pantry is open.","Angela chega atrasada do dentista em Springdale. Helga serve rosbife (Harlowe trincha) e sai para visitar Jenkins. Às 20h Harlowe traz cinco cálices de conhaque; todos bebem, menos você. Os homens jogam sinuca; Jane toca Sonata ao Luar com Angela na sala de música. Você folheia livros 20h30–20h50. Então um grito: Harlowe cai no corredor e às 21h03 sussurra “Fui envenenado... Foi... foi...” e morre. A garrafa de conhaque na despensa está aberta."],[["s3","Question witnesses one at a time","Interrogar uma testemunha por vez"],["s4","Question them as a group","Interrogá-los em grupo"]],"br,dy");
-A("s3","19, 27–30",["Chartwell denies wanting Thrombey Plastics. Robert says Harlowe’s last words were “Jane did it. She poured my drink!” and that he made calls in the library all afternoon. Angela: Jane started a duet, then rudely left. Jane: Angela left as soon as she began Moonlight Sonata.","Chartwell nega querer a Thrombey Plastics. Robert diz que as últimas palavras foram “Jane fez isso. Ela serviu minha bebida!” e que ligou da biblioteca a tarde toda. Angela: Jane começou um dueto e saiu rudemente. Jane: Angela saiu assim que ela começou Sonata ao Luar."],[["s5","Continue","Continuar"]]);
-A("s4","20",["Chartwell vows to find the killer. Robert: “It was Jane. She poured my last drink!” Jane calls it a lie. Chartwell says he and Robert never left the game room. Inspector Prufrock bursts in: “Everyone stay where you are!”","Chartwell jura achar o assassino. Robert: “Foi Jane. Ela serviu minha última bebida!” Jane diz que é mentira. Chartwell diz que ele e Robert nunca saíram da sala de jogos. O inspetor Prufrock entra: “Ninguém se mexa!”"],[["s5","Continue","Continuar"]]);
-A("s5","24",["Facts: arsenic went into the brandy between 8 and 9. Chartwell and Robert both say they stayed in the game room while Harlowe went for his last drink. Jane says she played the concert grand while Angela left ten minutes; Angela says she played the small piano while Jane left.","Fatos: o arsênico foi posto no conhaque entre 20h e 21h. Chartwell e Robert dizem que ficaram na sala de jogos enquanto Harlowe ia buscar a última bebida. Jane diz que tocou o piano de cauda enquanto Angela saiu dez minutos; Angela diz que tocou o piano menor enquanto Jane saiu."],[["s6","Go home","Ir para casa"]],"al");
-A("s6","25",["A note under your door: “If you want to find out who murdered Harlowe Thrombey, go to the White Horse Inn and ask for a man named Falcon.”","Um bilhete sob a porta: “Se quer saber quem matou Harlowe Thrombey, vá ao White Horse Inn e pergunte por um homem chamado Falcon.”"],[["s9","Check police records for Falcon","Checar os registros da polícia"],["s10","Go to the White Horse Inn","Ir ao White Horse Inn"]]);
-A("s17","17–18",["You decline. Later McGee phones: Harlowe was poisoned. The greenhouse was broken into between 4:30 and 6:00, noticed by Jenny Mudge as she left Helga’s kitchen. Inspector Prufrock, big with a bushy red mustache, is in charge.","Você recusa. Depois McGee liga: Harlowe foi envenenado. A estufa foi arrombada entre 16h30 e 18h, notado por Jenny Mudge ao sair da cozinha de Helga. O inspetor Prufrock, grande, de bigode ruivo, comanda o caso."],[["s31","Go to police headquarters","Ir à delegacia"],["s26","Go to the Thrombey house","Ir à casa dos Thrombey"]]);
-A("s26","26–30",["Helga cooked with Jenny 5–6 and visited her brother 8–9; the hospital confirms. She suspects Dr. Robert, though Chartwell once told Harlowe he didn’t trust Robert. Chartwell, Robert, Angela and Jane repeat their stories; Chartwell eagerly follows you toward the pantry: “Let’s look for clues.”","Helga cozinhou com Jenny das 5 às 6 e visitou o irmão das 8 às 9; o hospital confirma. Ela suspeita do Dr. Robert, embora Chartwell tenha dito a Harlowe que desconfiava dele. Chartwell, Robert, Angela e Jane repetem suas versões; Chartwell o segue animado até a despensa: “Vamos procurar pistas.”"],[["s31","Continue","Continuar"]]);
-A("s31","31",["Prufrock arrives with Officer Schmidt, smirks at physician Robert about poisons, and tells you sarcastically to go home to bed.","Prufrock chega com o oficial Schmidt, zomba do médico Robert sobre venenos e manda você, sarcástico, dormir."],[["s33","Inspect the greenhouse","Inspecionar a estufa"],["s35","Visit Jenkins at the hospital","Visitar Jenkins no hospital"]]);
-A("s33","33, 37",["The door hangs open, wood gouged by large pointed shears. A small round bottle is missing from the dusty top shelf beside insecticide and rat poison. Prufrock phones Jenkins: arsenic was there—and Jane had her own key. Prints: mostly Jenkins, plus another man’s thumb and finger on the rat poison bottle.","A porta está aberta, madeira arranhada por tesouras grandes e pontudas. Um frasco redondo sumiu da prateleira empoeirada junto ao inseticida e veneno de rato. Prufrock liga a Jenkins: o arsênico estava ali — e Jane tinha chave própria. Digitais: quase todas de Jenkins, mais polegar e dedo de outro homem no frasco de veneno de rato."],[["s35","Go to the hospital","Ir ao hospital"]],"gh,pr");
-A("s35","35",["At 10:00 p.m. Jenkins says Mr. and Mrs. Thrombey, Chartwell (always snooping) and Angela (loved gardening) knew of the arsenic; Dr. Robert rarely visited and was never near the greenhouse.","Às 22h Jenkins diz que o casal Thrombey, Chartwell (sempre bisbilhotando) e Angela (adorava jardinagem) sabiam do arsênico; o Dr. Robert quase não visitava e nunca chegou perto da estufa."],[["s36","Go home for the night","Ir para casa dormir"]]);
-A("s36","36",["Next morning Jenny Mudge calls: she wants to talk at her house.","Na manhã seguinte Jenny Mudge liga: quer conversar na casa dela."],[["s39","Investigate at the Thrombey house","Investigar na casa dos Thrombey"],["s41","Meet Jenny at her house","Encontrar Jenny na casa dela"],["s42","Sit and think","Sentar e pensar"]]);
-A("s39","39–40",["At 9:00 the cars of Robert, Angela and Chartwell are in the driveway. Jenny shows garden shears half-hidden under Chartwell’s front seat and says the bearded man from Robert’s red car put them there. Later your flashlight finds a bottle in the shrubbery; Jenkins IDs it by its torn label.","Às 9h os carros de Robert, Angela e Chartwell estão na entrada. Jenny mostra uma tesoura escondida sob o banco de Chartwell e diz que o barbudo do carro de Robert a pôs lá. Depois sua lanterna acha um frasco no arbusto; Jenkins o identifica pelo rótulo rasgado."],[["s44","Attend the 9 a.m. library meeting","Ir à reunião das 9h na biblioteca"]],"sh,bo");
-A("s41","41, 46",["On her porch Jenny theorizes Harlowe killed himself to frame Jane, punish her, let Angela inherit, or prove he was right. Dr. Paul Bloom says Harlowe was healthy and not depressed, though he feared someone was out to get him. Back at the house Chartwell lets you in, then hurries to his car.","Na varanda Jenny supõe que Harlowe se matou para incriminar Jane, puni-la, deixar herança a Angela ou provar que tinha razão. O Dr. Paul Bloom diz que Harlowe estava saudável e sem depressão, mas temia que alguém o quisesse mal. Na casa, Chartwell o deixa entrar e corre ao carro."],[["s44","Attend the library meeting","Ir à reunião na biblioteca"]]);
-A("s42","42–43",["Jenkins phones: a man named Falcon met him at the White Horse Inn two weeks ago and offered money to murder Harlowe; Jenkins refused. Raincoat, hat, plain face, medium build, 30–40, nose like an eagle’s beak.","Jenkins liga: um homem chamado Falcon o encontrou no White Horse Inn há duas semanas e ofereceu dinheiro para matar Harlowe; ele recusou. Capa, chapéu, rosto comum, porte médio, 30–40 anos, nariz de bico de águia."],[["s9","Check police records","Checar registros da polícia"],["s10","Go to the White Horse Inn","Ir ao White Horse Inn"]],"fa");
-A("s9","47",["Records: no “Falcon,” but John J. Keane alias Henry Hawk—twice convicted of bribery, once of robbery—lives on the top floor of a six-story building.","Registros: nenhum “Falcon”, mas John J. Keane, vulgo Henry Hawk — duas condenações por suborno, uma por roubo — mora no último andar de um prédio de seis."],[["s10","Go to the White Horse Inn","Ir ao White Horse Inn"],["s65","Go to Keane’s building","Ir ao prédio de Keane"]],"ke");
-A("s10","48",["A waitress says “Mr. Falcon” (she thought his name was Hawk) sits under the clock, comes almost daily for lunch, and rents juke boxes.","Uma garçonete diz que o “Sr. Falcon” (ela achava que era Hawk) senta sob o relógio, vem quase todo dia almoçar e aluga juke-boxes."],[["e53","Wait at the inn for Falcon","Esperar Falcon no restaurante"],["s57","Visit Eagle Juke Box Company","Visitar a Eagle Juke Box Company"]]);
-A("e53","53–54",["After nearly two days the manager says Falcon left town. You call Prufrock: he watched Johnny Keane (aka Henry Falcon/Hawk), bugged a call with Dr. Robert, and won signed confessions from Robert and Angela—Keane got the poison, Angela poured it. Prufrock solved it, not you.","Após quase dois dias o gerente diz que Falcon deixou a cidade. Você liga a Prufrock: ele vigiou Johnny Keane (vulgo Henry Falcon/Hawk), grampeou uma ligação com o Dr. Robert e obteve confissões assinadas de Robert e Angela — Keane arranjou o veneno, Angela o despejou. Prufrock resolveu, não você."],0,0,["R","Prufrock Solved It","Prufrock Resolveu"]);
-A("s57","57",["John Keane—plain face, eagle-beak nose—puffs a cigar, fiddles with a jukebox remote, says Thrombey is dead and pitches you to work for him.","John Keane — rosto comum, nariz de águia — fuma charuto, mexe num controle de juke-box, diz que Thrombey morreu e tenta contratá-lo."],[["s65","Follow him to his building","Segui-lo até o prédio"]],"ke");
-A("s65","65",["Keane lives on the sixth floor, Door 6A. How do you approach?","Keane mora no sexto andar, porta 6A. Como abordar?"],[["e66","Wait outside in a curly gray wig","Esperar do lado de fora com peruca grisalha"],["e80","Knock and say you’re investigating the murder","Bater e dizer que investiga o assassinato"],["s81","Knock and bluff you have a business job","Bater e blefar que tem um serviço"]]);
-A("e66","66",["In the disguise wig you see Dr. Robert arrive in his red sports car. Inside you spot a note: “TWA Flight 40 at 4:15” with Keane’s address. You tip off Prufrock, who arrests them at the airport.","Com a peruca você vê o Dr. Robert chegar no carro vermelho. Lá dentro vê um bilhete: “Voo TWA 40 às 16h15” com o endereço de Keane. Você avisa Prufrock, que os prende no aeroporto."],0,0,["S","Airport Arrest","Prisão no Aeroporto"]);
-A("e80","80",["Keane pulls an automatic pistol: “Too good.” He shoots you.","Keane saca uma pistola automática: “Bom demais.” Ele atira em você."],0,0,["F","Too Good","Bom Demais"]);
-A("s81","67, 81",["Keane laughs: Robert hired him, rushed him, and did it himself with girlfriend Angela—“the one who really got the job done.”","Keane ri: Robert o contratou, apressou e fez ele mesmo com a namorada Angela — “a que realmente fez o serviço.”"],[["e67","Play along for 10% of half the inheritance, then go to Prufrock","Fingir aceitar 10% da metade da herança e ir a Prufrock"],["e68","Demand answers","Exigir respostas"],["e82","Grab the snub-nosed pistol on his desk and cover him","Pegar o revólver de cano curto na mesa e render Keane"]]);
-A("e67","67",["Robert and Angela are convicted and Jane sends you a $5,000 check.","Robert e Angela são condenados e Jane lhe envia um cheque de US$ 5.000."],0,0,["S","Five Thousand Dollars","Cinco Mil Dólares"]);
-A("e68","68",["Keane blasts the jukebox; a huge henchman attacks. You escape but are clubbed near home and wake in a leg cast—Jenny Mudge solved the case.","Keane liga o juke-box no máximo; um capanga enorme ataca. Você escapa, mas leva uma pancada perto de casa e acorda com a perna engessada — Jenny Mudge resolveu o caso."],0,0,["R","Jenny Solved It","Jenny Resolveu"]);
-A("e82","82",["You cover Keane with his own gun and call Prufrock. The tables are turned.","Você rende Keane com a arma dele e liga a Prufrock. A situação se inverte."],0,0,["S","Tables Turned","Jogo Virado"]);
-A("s44","44–58",["Prufrock’s alarm didn’t go off, so he’s late. Chartwell says Harlowe screamed under five minutes after leaving the game room and claims he saw Robert running from the greenhouse toward the front door. Robert snaps they were in the game room all evening, repeats the dying words blaming Jane, and insists he made calls all afternoon.","O despertador de Prufrock não tocou e ele se atrasa. Chartwell diz que Harlowe gritou menos de cinco minutos depois de sair da sala de jogos e afirma ter visto Robert correndo da estufa para a porta. Robert retruca que estavam na sala de jogos a noite toda, repete as palavras culpando Jane e insiste que ligou a tarde toda."],[["s59","Call Jenny Mudge","Ligar para Jenny Mudge"],["s75","Prufrock catches up with you","Prufrock o alcança"]]);
-A("s59","59–64",["Jenny vouches for Helga (kitchen 4:30–6:00) and agrees Jenkins was in the hospital. She measures the greenhouse pry marks with a ruler: they match the shears in Chartwell’s car. Angela says she was at Dr. Marlowe’s dentist 5–6; the nurse confirms the cleaning, booked the day before at that exact time. Whom should Jenny trail?","Jenny confirma Helga (cozinha 16h30–18h) e que Jenkins estava no hospital. Ela mede as marcas na estufa com régua: combinam com a tesoura do carro de Chartwell. Angela diz que estava no dentista Dr. Marlowe das 17h às 18h; a enfermeira confirma a limpeza, marcada na véspera naquele horário exato. Quem Jenny deve seguir?"],[["s95","Chartwell","Chartwell"],["e97","Robert","Robert"],["s99","Jane","Jane"],["s100","Angela","Angela"]],"de");
-A("s95","95–96",["Jenny may be out until late afternoon. You hold what you have and return to the case file.","Jenny pode ficar fora até o fim da tarde. Você reúne o que tem e volta ao arquivo do caso."],[H]);
-A("e97","71, 97",["Jenny’s dad says she solved it after hearing Robert and Angela whisper in a movie theater about a “perfect crime.” Jenny gets the credit.","O pai de Jenny diz que ela resolveu depois de ouvir Robert e Angela sussurrarem num cinema sobre um “crime perfeito”. Jenny fica com o crédito."],0,0,["R","Perfect Crime","Crime Perfeito"]);
-A("s99","72, 99",["Jenny’s father says Jane’s lawyer visited a couple of times and Jane looks worried.","O pai de Jenny diz que o advogado de Jane visitou duas vezes e que Jane parece preocupada."],[H]);
-A("s100","73, 100",["Jenny taped Angela practicing Moonlight Sonata all day; her music teacher says Angela is just a beginner.","Jenny gravou Angela ensaiando Sonata ao Luar o dia todo; a professora diz que Angela é só iniciante."],[H],"pi");
-A("s75","75–79",["Prufrock warns you to stop interfering. You spot Jane with a short man in a gray pin-striped suit—her lawyer, Mr. Gilliam Prem—who explains Harlowe’s will splits everything among Jane, Angela and Chartwell unless a murderer is caught. At home a note from Henry Falcon invites you to 5:00 under the clock. He hands you an opened letter to Mr. Richard Kent on Jane’s stationery: “Harlowe will be out of the way in only a few days. I will call you as soon as the deed is done.”","Prufrock manda você parar de atrapalhar. Você vê Jane com um homem baixo de terno cinza risca de giz — o advogado Gilliam Prem — que explica que o testamento divide tudo entre Jane, Angela e Chartwell, a menos que se prenda um assassino. Em casa, um bilhete de Henry Falcon marca às 17h sob o relógio. Ele entrega uma carta aberta ao Sr. Richard Kent em papel de Jane: “Harlowe sairá do caminho em poucos dias. Ligarei assim que o serviço for feito.”"],[["s83","Phone Jane","Ligar para Jane"],["s89","False lead: return to the Thrombey house","Pista falsa: voltar à casa dos Thrombey"],["e103","It proves Jane is the murderer","Isso prova que Jane é a assassina"]],"wi");
-A("s83","83, 92",["Prem calls it a fake; Richard Kent has been in Japan for a month. Handwriting expert Marie Furno compares it with Helga’s signature under a magnifying glass: a very clever forgery meant to frame Jane.","Prem diz que é falsa; Richard Kent está no Japão há um mês. A perita Marie Furno compara com a assinatura de Helga com uma lupa: falsificação muito esperta para incriminar Jane."],[["e93","Give the letter to Prufrock","Entregar a carta a Prufrock"],["e105","Use it to prove Robert lied","Usar para provar que Robert mentiu"],H],"fo");
-A("e93","93",["Prufrock takes the letter—and spills coffee all over it. The evidence is ruined and the case stays unsolved.","Prufrock pega a carta — e derrama café nela. A prova se perde e o caso fica sem solução."],0,0,["F","Coffee Spill","Café Derramado"]);
-A("s89","85–90",["Prufrock speeds off after Chartwell, thinking the shears solve it; you realize someone else could have planted them. In the library someone holds a gun to your back, ties you to a chair, blindfolds you with a towel and searches Harlowe’s desk.","Prufrock sai de sirene ligada atrás de Chartwell, achando que as tesouras resolvem; você nota que outro pode tê-las plantado. Na biblioteca alguém aponta uma arma às suas costas, amarra você a uma cadeira, venda com uma toalha e vasculha a mesa de Harlowe."],[["e87","Rip off the blindfold","Arrancar a venda"],["e90","Sit quietly","Ficar quieto"]]);
-A("e87","87",["A blow to the head. You wake in hospital with a note: “Drop this case or next time you’ll end up in the cemetery.”","Uma pancada na cabeça. Você acorda no hospital com um bilhete: “Largue este caso ou da próxima vez irá para o cemitério.”"],0,0,["C","Warning Note","Bilhete de Aviso"]);
-A("e90","90",["You rip off the blindfold: Dr. Robert is held at gunpoint by a policeman, Jenny Mudge smiling nearby. Prufrock handcuffs Robert, who blames Jane.","Você arranca a venda: o Dr. Robert está sob a mira de um policial, Jenny Mudge sorrindo por perto. Prufrock algema Robert, que culpa Jane."],0,0,["R","Prufrock’s Arrest","Prisão por Prufrock"]);
-A("s101","101",["You review the case. Where next?","Você revê o caso. Para onde agora?"],[["s110","Greenhouse lab report","Laudo do laboratório"],["s111","Talk to Chartwell","Falar com Chartwell"],["s114","Talk to Jane","Falar com Jane"],["s116","Hear Prufrock’s logic","Ouvir a lógica de Prufrock"],["s117","Ask Prem","Perguntar a Prem"],["e112","Trust Angela privately","Confiar em Angela a sós"],["e115","Hear Jenny’s deduction","Ouvir a dedução de Jenny"],["s107","Gather everyone in the library","Reunir todos na biblioteca"],["e119","Give up","Desistir"]]);
-A("s110","110",["Lab: Jenkins’ prints; Jane’s on a paint can; Robert’s thumb and fingers on the rat poison bottle; Chartwell’s on a magnifying glass.","Laboratório: digitais de Jenkins; de Jane numa lata de tinta; polegar e dedos de Robert no frasco de veneno de rato; de Chartwell numa lupa."],[H],"lb");
-A("s111","111",["Chartwell eagerly insists he saw Robert running from the greenhouse and urges you to arrest him.","Chartwell insiste que viu Robert correndo da estufa e pede que o prenda."],[H]);
-A("s114","114",["Jane insists Angela left the music room as soon as the sonata began, and denies writing any letter.","Jane insiste que Angela saiu da sala de música quando a sonata começou e nega ter escrito qualquer carta."],[H]);
-A("s116","116",["Prufrock’s logic contradicts itself and ends up eliminating everyone as a suspect.","A lógica de Prufrock se contradiz e acaba eliminando todos os suspeitos."],[H]);
-A("s117","117",["Prem notes Angela is only a beginner at Moonlight Sonata.","Prem observa que Angela é só iniciante em Sonata ao Luar."],[H],"pi");
-A("e112","112–113",["Angela leads you aside—and springs a trap with a .45 pistol. You trusted the wrong person.","Angela leva você de lado — e arma uma cilada com uma pistola .45. Você confiou na pessoa errada."],0,0,["F","The .45 Trap","A Cilada da .45"]);
-A("e115","115",["Jenny deduces the truth and offers you a detective partnership. You accept.","Jenny deduz a verdade e propõe uma parceria de detetives. Você aceita."],0,0,["S","Partners in Crime-Solving","Parceiros na Solução"]);
-A("e119","119",["You give up. Harlowe Thrombey’s killer walks free.","Você desiste. O assassino de Harlowe Thrombey fica livre."],0,0,["F","Case Abandoned","Caso Abandonado"]);
-A("s107","107",["You gather everyone in the library with Prufrock. How do you play it?","Você reúne todos na biblioteca com Prufrock. Como jogar?"],[["e103","Have Jenny check the small piano’s keys","Pedir a Jenny que examine as teclas do piano pequeno"],["e105","Prove the letter is a forgery","Provar que a carta é falsa"],["e121","Pull out a cassette and bluff","Sacar uma fita e blefar"],["e122","Go home and dial Prufrock’s number","Ir para casa e ligar a Prufrock"]]);
-A("e103","103–104",["Jenny finds no fingerprints on the small piano’s keys. Angela confesses: Robert took the arsenic from the greenhouse and she poured it into the brandy.","Jenny não acha digitais nas teclas do piano pequeno. Angela confessa: Robert pegou o arsênico na estufa e ela o despejou no conhaque."],0,0,["S","Angela Confesses","Angela Confessa"]);
-A("e105","105",["The forged letter shows Robert lied about Harlowe’s dying words. Since he blamed Jane, he must have given the arsenic to Angela.","A carta falsa mostra que Robert mentiu sobre as últimas palavras de Harlowe. Como culpou Jane, ele deve ter dado o arsênico a Angela."],0,0,["S","Forgery Exposed","Falsificação Exposta"]);
-A("e121","121",["You bluff that the cassette recorded the music room all evening, proving only Jane played. Angela screams that Robert got the greenhouse arsenic for her; Prufrock pins Robert. Jane notes Harlowe planned a Hawaii wedding trip for them. The tape is just an old Beatles recording.","Você blefa que a fita gravou a sala de música a noite toda, provando que só Jane tocou. Angela grita que Robert pegou o arsênico da estufa para ela; Prufrock prende Robert. Jane diz que Harlowe planejava uma viagem de núpcias ao Havaí para eles. A fita é só uma gravação antiga dos Beatles."],0,0,["S","The Beatles Bluff","O Blefe dos Beatles"]);
-A("e122","122",["At home you dial Prufrock’s special number and explain exactly how Harlowe Thrombey was murdered.","Em casa você disca o número especial de Prufrock e explica exatamente como Harlowe Thrombey foi assassinado."],0,0,["S","The Full Explanation","A Explicação Completa"]);
 
-const HM={en:{case:"Case File No. 1",t1:"Who Killed Harlowe Thrombey?",sub:"A detective gamebook. Your choices decide the outcome.",play:"Play",cont:"Continue investigation",new:"New game",end:"Endings discovered",how:"How to play",hw:"Read the scene, pick your next move and note clues in your notebook. Use Step Back to undo your last choice. Progress and endings are saved on this device.",home:"Home",light:"Light",dark:"Dark",ep:"Endings by type",cr:"Credits",ct:"Game Creators",cs:"Project for the English class at Colégio ENIAC",pf:"Teacher: Fellipe Lemos",bh:"Back to home",cf:"Erase all progress, clues and discovered endings and start over?",cy:"Yes, erase everything",cn:"Cancel"},pt:{case:"Arquivo do Caso Nº 1",t1:"Quem Matou Harlowe Thrombey?",sub:"Um livro-jogo de detetive. Suas escolhas decidem o desfecho.",play:"Jogar",cont:"Continuar investigação",new:"Novo jogo",end:"Finais descobertos",how:"Como jogar",hw:"Leia a cena, escolha o próximo passo e anote as pistas no caderno. Use Voltar para desfazer a última escolha. Progresso e finais ficam salvos neste aparelho.",home:"Início",light:"Claro",dark:"Escuro",ep:"Finais por tipo",cr:"Créditos",ct:"Criadores do jogo",cs:"Trabalho da disciplina de Inglês do Colégio ENIAC",pf:"Professor: Fellipe Lemos",bh:"Voltar ao início",cf:"Apagar todo o progresso, pistas e finais descobertos e começar de novo?",cy:"Sim, apagar tudo",cn:"Cancelar"}};
-let S0={id:"s0",h:[],cl:[],en:[],lang:"pt",tab:0,view:"home",theme:null},S=S0;
-try{S=Object.assign({},S0,JSON.parse(localStorage.getItem("harlowe")||"{}"))}catch(e){}
-if(!SC[S.id])S=S0;
-if(!S.theme)S.theme=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
-const $=i=>document.getElementById(i);let newC=[];
-const save=()=>{try{localStorage.setItem("harlowe",JSON.stringify(S))}catch(e){}};
-function visit(){newC=[];const s=SC[S.id];s.k.forEach(k=>{if(!S.cl.includes(k)){S.cl.push(k);newC.push(k)}});if(s.e&&!S.en.includes(S.id))S.en.push(S.id)}
-function go(t){S.h.push(S.id);S.id=t;visit();save();render();scrollTo(0,0)}
-function lg(){return S.lang==="pt"?1:0}
-function render(){chrome();if(S.view==="home")return home();if(S.view==="credits")return credits();document.body.classList.remove("home");const L=tr[S.lang],i=lg(),s=SC[S.id];document.documentElement.lang=S.lang;
-$("ti").textContent=L.ti;$("bk").textContent=L.bk;$("rs").textContent=L.rs;$("nb").textContent=L.nb;$("cl").textContent=L.cl;
-$("bk").disabled=!S.h.length;$("bk").style.opacity=S.h.length?1:.4;
-$("le").classList.toggle("on",!i);$("lp").classList.toggle("on",!!i);
-let h='<div class="card"><span class="pg">'+L.pg+" "+s.p+"</span>";
-if(s.e)h+='<span class="badge '+s.e[0]+'">'+L.ty[s.e[0]]+" · "+s.e[1+i]+"</span>";
-h+="<p>"+s.t[i]+"</p>";
-newC.forEach(k=>h+='<div class="clue">'+L.new+CL[k][i]+"</div>");
-if(s.e)h+="<p><i>"+L.found+S.en.length+"/"+Object.keys(SC).filter(k=>SC[k].e).length+"</i></p>";
-s.c.forEach(c=>h+='<button class="ch" data-to="'+c[0]+'">'+c[1+i]+"</button>");
-$("m").innerHTML=h+"</div>";
-$("m").querySelectorAll(".ch").forEach(b=>b.onclick=()=>go(b.dataset.to));
-tabs()}
-function tabs(){const L=tr[S.lang],i=lg();
-$("tb").innerHTML=L.t.map((x,n)=>'<button class="'+(S.tab===n?"on":"")+'" data-n="'+n+'">'+x+"</button>").join("");
-$("tb").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.tab=+b.dataset.n;save();tabs()});
-let h="";
-if(S.tab===0)h=S.cl.length?S.cl.map(k=>'<div class="it"><b>&gt;</b> '+CL[k][i]+"</div>").join(""):'<div class="it">'+L.none+"</div>";
-if(S.tab===1)h=CH.map(c=>'<div class="it"><b>'+c[0]+"</b><br>"+c[1+i]+"</div>").join("");
-if(S.tab===2){h=Object.keys(SC).filter(k=>SC[k].e).map(k=>{const e=SC[k].e,f=S.en.includes(k);return '<div class="it'+(f?"":" dim")+'">'+(f?'<span class="badge '+e[0]+'" style="margin:0 6px 0 0">'+e[0]+"</span>"+e[1+i]+" <small>("+L.pg+" "+SC[k].p+") — "+L.ty[e[0]]+"</small>":"[ ??? ]")+"</div>"}).join("")+'<button class="ch" id="ra" style="text-align:center">'+L.rst+"</button>"}
-$("tc").innerHTML=h;if($("ra"))$("ra").onclick=()=>ask(()=>{$("dr").classList.remove("open");wipe(S.view)})}
-$("bk").onclick=()=>{if(S.h.length){S.id=S.h.pop();newC=[];save();render()}};
-$("rs").onclick=()=>ask(()=>wipe("game"));
-$("nb").onclick=()=>$("dr").classList.toggle("open");$("cl").onclick=()=>$("dr").classList.remove("open");
-$("le").onclick=()=>{S.lang="en";save();render()};$("lp").onclick=()=>{S.lang="pt";save();render()};
-$("th").onclick=()=>{S.theme=S.theme==="dark"?"light":"dark";save();render()};
-$("hm").onclick=()=>{$("dr").classList.remove("open");S.view="home";save();render();scrollTo(0,0)};
-function ask(cb){const H=HM[S.lang];$("dq").textContent=H.cf;$("dy").textContent=H.cy;$("dn").textContent=H.cn;$("dlg").hidden=false;$("dy").onclick=()=>{$("dlg").hidden=true;cb()};$("dn").onclick=()=>{$("dlg").hidden=true}}
-function wipe(v){S={id:"s0",h:[],cl:[],en:[],lang:S.lang,theme:S.theme,tab:0,view:v};newC=[];visit();save();render();scrollTo(0,0)}
-function chrome(){const L=tr[S.lang],H=HM[S.lang];document.documentElement.lang=S.lang;document.documentElement.dataset.theme=S.theme;$("ti").textContent=L.ti;$("bk").textContent=L.bk;$("rs").textContent=L.rs;$("nb").textContent=L.nb;$("hm").textContent=H.home;$("th").textContent=S.theme==="dark"?H.light:H.dark;$("cl").textContent=L.cl;$("le").classList.toggle("on",S.lang==="en");$("lp").classList.toggle("on",S.lang==="pt")}
-const CR=["Gustavo Henrique","Josué Andrade","Erick de Menezes","Tiago Luiz","André Lourenço","Henrique Ferraz","Isaac Israel","Lucas do Nascimento", "Leonardo Toppa"];
-function credits(){document.body.classList.add("home");const H=HM[S.lang];
-$("m").innerHTML='<div class="card hero"><div class="stamp">'+H.cr+'</div><h2>'+H.t1+'</h2><div class="rule"></div><p class="sub" style="font-style:normal;font-family:Courier New,monospace"><b>'+H.ct+'</b></p>'+CR.map(n=>'<div class="it">'+n+'</div>').join('')+'<div class="rule"></div><p>'+H.cs+'</p><p><b>'+H.pf+'</b></p><button class="ch big" id="cb">'+H.bh+'</button></div>';
-$("cb").onclick=()=>{S.view="home";save();render();scrollTo(0,0)};tabs()}
-function home(){document.body.classList.add("home");const H=HM[S.lang],L=tr[S.lang],E=Object.keys(SC).filter(k=>SC[k].e),f=E.filter(k=>S.en.includes(k)).length,cont=S.id!=="s0"||S.h.length;
-let h='<div class="card hero"><div class="stamp">'+H.case+'</div><h2>'+H.t1+'</h2><p class="sub">'+H.sub+'</p><div class="rule"></div>'+(cont?'<button class="ch big" id="hc">'+H.cont+'</button>':'')+'<button class="ch big" id="hn">'+(cont?H.new:H.play)+'</button><button class="ch" id="he">'+H.end+' ('+f+'/'+E.length+')</button><button class="ch" id="hh">'+H.how+'</button><button class="ch" id="hr">'+H.cr+'</button><p class="how" id="hx" hidden>'+H.hw+'</p></div>';
-h+='<div class="card" style="margin-top:16px;text-align:center"><b style="font-family:Courier New,monospace">'+H.ep+'</b><div class="prog"><i style="width:'+Math.round(100*f/E.length)+'%"></i></div><div class="chips">'+["S","R","C","F"].map(t=>{const a=E.filter(k=>SC[k].e[0]===t);return '<span class="badge '+t+'">'+L.ty[t]+' '+a.filter(k=>S.en.includes(k)).length+'/'+a.length+'</span>'}).join('')+'</div></div>';
-$("m").innerHTML=h;
-$("hc")&&($("hc").onclick=()=>{S.view="game";save();render();scrollTo(0,0)});
-$("hn").onclick=()=>{if(cont)ask(()=>wipe("game"));else{S.view="game";save();render();scrollTo(0,0)}};
-$("he").onclick=()=>{S.tab=2;tabs();$("dr").classList.add("open")};
-$("hh").onclick=()=>{$("hx").hidden=!$("hx").hidden};
-$("hr").onclick=()=>{S.view="credits";save();render();scrollTo(0,0)};
-tabs()}
-visit();render();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Who Killed Harlowe Thrombey?</title>
+    <style>
+        :root {
+            --bg: #e8dbbd;
+            --card: #f4ead0;
+            --ink: #2a2118;
+            --mut: #6b5a43;
+            --acc: #8b1e1e;
+            --line: #b9a47c;
+            color-scheme: light;
+        }
+        :root[data-theme=dark] {
+            --bg: #1d1812;
+            --card: #2a2319;
+            --ink: #eadcc0;
+            --mut: #a8977a;
+            --acc: #d9695f;
+            --line: #5a4b35;
+            color-scheme: dark;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme]) {
+                --bg: #1d1812;
+                --card: #2a2319;
+                --ink: #eadcc0;
+                --mut: #a8977a;
+                --acc: #d9695f;
+                --line: #5a4b35;
+                color-scheme: dark;
+            }
+        }
+        :root[data-theme=dark] body {
+            background-image: radial-gradient(rgba(255, 230, 180, .05) 1px, transparent 1px);
+        }
+        :root[data-theme=dark] header {
+            background: #0f0c08;
+            color: #eadcc0;
+            border-bottom: 2px solid var(--line);
+        }
+        :root[data-theme=dark] .tb {
+            color: #eadcc0;
+            border-color: #eadcc0;
+        }
+        :root[data-theme=dark] .tb.on {
+            background: #eadcc0;
+            color: #1d1812;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            margin: 0;
+            min-height: 100dvh;
+        }
+        body {
+            background: var(--bg);
+            background-image: radial-gradient(rgba(90, 60, 20, .07) 1px, transparent 1px);
+            background-size: 4px 4px;
+            color: var(--ink);
+            font: 18px/1.6 Georgia, "Times New Roman", serif;
+            padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--ink);
+            color: var(--bg);
+            padding: calc(env(safe-area-inset-top, 0px) + 6px) 10px 6px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        header h1 {
+            font: 700 15px "Courier New", monospace;
+            margin: 0;
+            letter-spacing: .5px;
+            flex: 1 1 100%;
+        }
+        .bar {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        button {
+            font: inherit;
+            cursor: pointer;
+            min-height: 46px;
+            border-radius: 6px;
+            transition: transform .15s, background .2s;
+        }
+        .tb {
+            flex: 1;
+            background: transparent;
+            color: var(--bg);
+            border: 1px solid var(--bg);
+            font: 600 14px "Courier New", monospace;
+            padding: 0 8px;
+        }
+        .tb:active,
+        .ch:active {
+            transform: scale(.97);
+        }
+        .tb.on {
+            background: var(--bg);
+            color: var(--ink);
+        }
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 16px 14px 40px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 18px;
+            box-shadow: 3px 3px 0 var(--line);
+            animation: in .5s ease both;
+        }
+        .pg {
+            display: inline-block;
+            font: 12px "Courier New", monospace;
+            border: 1px solid var(--mut);
+            color: var(--mut);
+            padding: 1px 8px;
+            border-radius: 3px;
+            margin-bottom: 8px;
+        }
+        .badge {
+            display: inline-block;
+            font: 700 13px "Courier New", monospace;
+            padding: 3px 10px;
+            border-radius: 3px;
+            color: #fff;
+            margin: 0 0 8px 6px;
+            text-transform: uppercase;
+        }
+        .S {
+            background: #2f6b3a;
+        }
+        .R {
+            background: #9a6a12;
+        }
+        .C {
+            background: #4a4a7a;
+        }
+        .F {
+            background: var(--acc);
+        }
+        .card p {
+            margin: .4em 0 1em;
+            animation: in .7s ease both;
+        }
+        .clue {
+            font: 14px "Courier New", monospace;
+            background: rgba(139, 30, 30, .1);
+            border-left: 4px solid var(--acc);
+            padding: 6px 10px;
+            margin: 6px 0;
+        }
+        .ch {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 10px 0 0;
+            padding: 10px 14px;
+            background: var(--bg);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .ch:hover {
+            background: var(--ink);
+            color: var(--bg);
+        }
+
+        #dr {
+            position: fixed;
+            inset: auto 0 0 0;
+            max-height: 80dvh;
+            background: var(--card);
+            border-top: 3px solid var(--ink);
+            transform: translateY(105%);
+            transition: transform .3s;
+            z-index: 9;
+            padding: 10px 14px calc(env(safe-area-inset-bottom, 0px) + 14px);
+            overflow: auto;
+            border-radius: 14px 14px 0 0;
+        }
+
+        #dr.open {
+            transform: none;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .tabs button {
+            flex: 1;
+            border: 1px solid var(--ink);
+            background: var(--bg);
+            color: var(--ink);
+            font-size: 14px;
+        }
+
+        .tabs button.on {
+            background: var(--ink);
+            color: var(--bg);
+        }
+
+        .it {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--line);
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        .it b {
+            font-family: "Courier New", monospace;
+        }
+
+        .dim {
+            opacity: .45;
+        }
+
+        @keyframes in {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 17px;
+            }
+        }
+
+        body.home .gb {
+            display: none;
+        }
+
+        #cl {
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+            margin-top: 10px;
+            min-height: 48px;
+            background: var(--ink);
+            color: var(--bg);
+            border: 2px solid var(--ink);
+            font: 700 15px "Courier New", monospace;
+        }
+
+        #dlg {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            background: rgba(0, 0, 0, .65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
+        }
+
+        #dlg[hidden] {
+            display: none;
+        }
+
+        #dlg .box {
+            background: var(--card);
+            color: var(--ink);
+            border: 3px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--acc);
+            padding: 18px;
+            max-width: 420px;
+            width: 100%;
+            animation: in .25s ease both;
+        }
+
+        #dlg .ch {
+            text-align: center;
+            font-weight: 700;
+        }
+
+        #dlg #dy {
+            background: var(--acc);
+            color: #fff;
+            border-color: var(--acc);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 26px 18px;
+        }
+
+        .stamp {
+            display: inline-block;
+            font: 700 14px "Courier New", monospace;
+            letter-spacing: 3px;
+            color: var(--acc);
+            border: 3px double var(--acc);
+            padding: 4px 14px;
+            transform: rotate(-3deg);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .hero h2 {
+            font: 700 clamp(28px, 8vw, 44px)/1.1 Georgia, serif;
+            margin: .2em 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sub {
+            font-style: italic;
+            color: var(--mut);
+            margin: .4em 0;
+        }
+
+        .rule {
+            height: 4px;
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            margin: 16px 0;
+        }
+
+        .big {
+            text-align: center;
+            font-weight: 700;
+            font-size: 19px;
+            min-height: 54px;
+        }
+
+        .hero .ch {
+            text-align: center;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .chips .badge {
+            margin: 0;
+            font-size: 12px;
+        }
+
+        .prog {
+            height: 12px;
+            border: 2px solid var(--ink);
+            margin: 12px 0;
+        }
+
+        .prog i {
+            display: block;
+            height: 100%;
+            background: var(--acc);
+            transition: width .6s;
+        }
+
+        .how {
+            font-size: 16px;
+            text-align: left;
+            border-left: 4px solid var(--acc);
+            padding: 6px 12px;
+            margin-top: 12px;
+            background: rgba(139, 30, 30, .08);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1 id="ti"></h1>
+
+        <div class="bar">
+            <button class="tb gb" id="hm"></button>
+            <button class="tb gb" id="bk"></button>
+            <button class="tb gb" id="rs"></button>
+            <button class="tb gb" id="nb"></button>
+
+            <button class="tb" id="th"></button>
+            <button class="tb" id="le">EN</button>
+            <button class="tb" id="lp">PT</button>
+        </div>
+    </header>
+
+    <main id="m"></main>
+
+    <div id="dlg" hidden role="dialog" aria-modal="true">
+        <div class="box">
+            <p id="dq" style="margin-top:0"></p>
+            <button class="ch" id="dy"></button>
+            <button class="ch" id="dn"></button>
+        </div>
+    </div>
+
+    <div id="dr">
+        <div class="tabs" id="tb"></div>
+        <div id="tc"></div>
+        <button class="tb" style="width:100%;margin-top:10px;background:var(--ink)" id="cl"></button>
+    </div>
+
+    <script>
+        const tr = {
+            en: {
+                ti: "WHO KILLED HARLOWE THROMBEY?",
+                bk: "Step Back",
+                rs: "Restart",
+                nb: "Notebook",
+                cl: "Close",
+                t: ["Clues", "Dossier", "Endings"],
+                new: "New clue: ",
+                pg: "p.",
+                ty: {
+                    S: "Case Solved",
+                    R: "Outsmarted / Rival Solved",
+                    C: "Captured / Arrested",
+                    F: "Fatal / Tragic / Unsolved"
+                },
+                none: "Nothing yet.",
+                rst: "Erase all progress & endings",
+                cf: "Erase everything?",
+                found: "Endings found: "
+            },
+
+            pt: {
+                ti: "QUEM MATOU HARLOWE THROMBEY?",
+                bk: "Voltar",
+                rs: "Reiniciar",
+                nb: "Caderno",
+                cl: "Fechar",
+                t: ["Pistas", "Dossiê", "Finais"],
+                new: "Nova pista: ",
+                pg: "p.",
+                ty: {
+                    S: "Caso Resolvido",
+                    R: "Superado / Rival Resolveu",
+                    C: "Capturado / Preso",
+                    F: "Fatal / Trágico / Sem Solução"
+                },
+                none: "Nada ainda.",
+                rst: "Apagar progresso e finais",
+                cf: "Apagar tudo?",
+                found: "Finais descobertos: "
+            }
+        };
+
+        const CL = {
+            ars: [
+                "Jenkins keeps arsenic in the greenhouse for spraying trees.",
+                "Jenkins guarda arsênico na estufa para pulverizar árvores."
+            ],
+            br: [
+                "Arsenic was poured into Harlowe’s brandy bottle between 8:00 and 9:00 p.m.",
+                "Arsênico foi despejado na garrafa de conhaque de Harlowe entre 20h e 21h."
+            ],
+            dy: [
+                "Dying words: “I’ve been poisoned... It... it... was...” Robert claims: “It was Jane.”",
+                "Últimas palavras: “Fui envenenado... Foi... foi...” Robert diz: “Foi Jane.”"
+            ],
+            al: [
+                "Chartwell & Robert: game room all evening. Jane & Angela each say the other left the music room.",
+                "Chartwell e Robert: sala de jogos a noite toda. Jane e Angela dizem que a outra saiu da sala de música."
+            ],
+            gh: [
+                "Greenhouse door gouged by large pointed shears; small bottle missing from top shelf.",
+                "Porta da estufa arranhada por tesouras grandes e pontudas; frasco pequeno sumiu da prateleira."
+            ],
+            pr: [
+                "Another man’s thumb & fingerprint on the rat poison bottle by the arsenic spot.",
+                "Polegar e digital de outro homem no frasco de veneno de rato junto ao arsênico."
+            ],
+            sh: [
+                "Garden shears hidden under the seat of Chartwell’s car (Jenny says the bearded man did it).",
+                "Tesoura de jardim escondida sob o banco do carro de Chartwell (Jenny diz que foi o homem barbudo)."
+            ],
+            bo: [
+                "Torn-label arsenic bottle found in the shrubbery; Jenkins identifies it.",
+                "Frasco de arsênico com rótulo rasgado achado no arbusto; Jenkins o identifica."
+            ],
+            fa: [
+                "“Falcon” offered Jenkins money to murder Harlowe; Jenkins refused. Raincoat, hat, nose like an eagle’s beak.",
+                "“Falcon” ofereceu dinheiro a Jenkins para matar Harlowe; ele recusou. Capa, chapéu, nariz de águia."
+            ],
+            ke: [
+                "John J. Keane alias Henry Hawk: two bribery convictions, one robbery. Top floor, six-story building.",
+                "John J. Keane, vulgo Henry Hawk: duas condenações por suborno, uma por roubo. Último andar de prédio de seis."
+            ],
+            wi: [
+                "Harlowe’s will splits his fortune equally among Jane, Angela and Chartwell—unless a murderer is caught.",
+                "O testamento divide a fortuna entre Jane, Angela e Chartwell — a menos que um assassino seja pego."
+            ],
+            fo: [
+                "The letter to Richard Kent is a very clever forgery meant to frame Jane.",
+                "A carta a Richard Kent é uma falsificação muito esperta para incriminar Jane."
+            ],
+            de: [
+                "Angela’s dentist alibi (5–6 p.m., Springdale) is confirmed.",
+                "O álibi do dentista de Angela (17–18h, Springdale) foi confirmado."
+            ],
+            pi: [
+                "Angela is only a beginner at Moonlight Sonata.",
+                "Angela é apenas iniciante em Sonata ao Luar."
+            ],
+            lb: [
+                "Lab: Jenkins’ prints; Jane’s on a paint can; Robert’s on the rat poison bottle; Chartwell’s on a magnifying glass.",
+                "Laboratório: digitais de Jenkins; de Jane numa lata de tinta; de Robert no frasco de veneno de rato; de Chartwell numa lupa."
+            ]
+        };
+
+        const CH = [
+            ["Harlowe Thrombey", "President of Thrombey Plastics; fears for his life.", "Presidente da Thrombey Plastics; teme por sua vida."],
+            ["Jane Thrombey", "His wife, large and round-faced; pianist.", "Esposa, grande e de rosto redondo; pianista."],
+            ["Dr. Robert Lipscomb", "Physician; red sports car; claims Harlowe blamed Jane.", "Médico; carro esportivo vermelho; diz que Harlowe culpou Jane."],
+            ["Chartwell", "Nephew; tall, stoop-shouldered, snoops.", "Sobrinho; alto, ombros curvos, bisbilhoteiro."],
+            ["Angela", "Niece; dark hair, black velvet dress; dentist alibi.", "Sobrinha; cabelo escuro, vestido de veludo; álibi do dentista."],
+            ["Helga", "Shy maid and cook; visits brother Jenkins.", "Cozinheira tímida; visita o irmão Jenkins."],
+            ["Jenkins", "Gardener in hospital; keeps the arsenic.", "Jardineiro no hospital; guarda o arsênico."],
+            ["Jenny Mudge", "Frizzy-haired neighbor detective, very smart.", "Vizinha detetive de cabelo crespo, muito esperta."],
+            ["Inspector Prufrock", "Big man, bushy red mustache; sarcastic.", "Homem grande, bigode ruivo; sarcástico."],
+            ["John Keane / Falcon", "Eagle-beak nose; Eagle Juke Box Company.", "Nariz de águia; Eagle Juke Box Company."],
+            ["Mr. Gilliam Prem", "Jane’s lawyer; gray pin-striped suit.", "Advogado de Jane; terno cinza risca de giz."]
+        ];
+
+        const SC = {};
+
+        // A(id, page, [en, pt], choices[[to, en, pt]], clues, ending[type, en, pt])
+        function A(id, p, t, c, k, e) {
+            SC[id] = {
+                p,
+                t,
+                c: c || [],
+                k: k ? k.split(",") : [],
+                e
+            };
+        }
+
+        const H = ["s101", "Back to the case file", "Voltar ao arquivo do caso"];
+
+        A("s0", "2–12", [
+            "A year ago you caught Aunt Marinda’s pearl thief through a beer-bottle fingerprint. Now you carry a magnifying glass, fingerprint kit and cassette recorder; only frizzy-haired Jenny Mudge might be smarter. At 5:00 p.m. Harlowe Thrombey phones: “I hear you have sharp eyes... I think my life is in danger.” He won’t say more by phone.",
+            "Há um ano você pegou o ladrão das pérolas da tia Marinda por uma digital numa garrafa. Agora leva lupa, kit de digitais e gravador; só Jenny Mudge, de cabelo crespo, talvez seja mais esperta. Às 17h, Harlowe Thrombey liga: “Dizem que você tem olhos afiados... Acho que minha vida está em perigo.” Ele não diz mais por telefone."
+        ], [
+            ["s1", "Accept his invitation", "Aceitar o convite"],
+            ["s17", "Say you can’t come; you’ll call in a day or so", "Dizer que não pode; ligará em um ou dois dias"]
+        ]);
+
+        A("s1", "13", [
+            "On the grounds Thrombey is wary of Jane and rattles the greenhouse door: gardener Jenkins, in hospital, keeps arsenic there. A red sports car brings a trim, bearded man. In the pantry you overhear a woman and girl: Angela snooped in his papers, Chartwell prowls the grounds. Helga (blue-checkered apron) cooks with Jenny Mudge, who leaves at six. In the library Chartwell and Robert join you as the clock strikes; Jane arrives and invites you to dinner.",
+            "No jardim Thrombey desconfia de Jane e sacode a porta da estufa: o jardineiro Jenkins, no hospital, guarda arsênico ali. Um carro vermelho traz um homem barbudo. Na despensa você ouve uma mulher e uma menina: Angela mexeu nos papéis, Chartwell ronda o terreno. Helga (avental xadrez azul) cozinha com Jenny Mudge, que sai às seis. Na biblioteca, Chartwell e Robert se juntam a vocês quando o relógio bate; Jane chega e convida para o jantar."
+        ], [
+            ["s2", "Stay for dinner", "Ficar para o jantar"],
+            ["s17", "Decline; talk tomorrow", "Recusar; conversar amanhã"]
+        ], "ars");
+
+        A("s2", "13–16", [
+            "Angela arrives late from a Springdale dentist. Helga serves roast beef (Harlowe carves) and leaves to visit Jenkins. At 8:00 Harlowe brings five brandy glasses; all drink but you. The men play pool; Jane plays Moonlight Sonata with Angela in the music room. You browse the library 8:30–8:50. Then a scream: Harlowe falls in the hall and at 9:03 gasps “I’ve been poisoned... It... it... was...” and dies. The brandy bottle in the pantry is open.",
+            "Angela chega atrasada do dentista em Springdale. Helga serve rosbife (Harlowe trincha) e sai para visitar Jenkins. Às 20h Harlowe traz cinco cálices de conhaque; todos bebem, menos você. Os homens jogam sinuca; Jane toca Sonata ao Luar com Angela na sala de música. Você folheia livros 20h30–20h50. Então um grito: Harlowe cai no corredor e às 21h03 sussurra “Fui envenenado... Foi... foi...” e morre. A garrafa de conhaque na despensa está aberta."
+        ], [
+            ["s3", "Question witnesses one at a time", "Interrogar uma testemunha por vez"],
+            ["s4", "Question them as a group", "Interrogá-los em grupo"]
+        ], "br,dy");
+
+        A("s3", "19, 27–30", [
+            "Chartwell denies wanting Thrombey Plastics. Robert says Harlowe’s last words were “Jane did it. She poured my drink!” and that he made calls in the library all afternoon. Angela: Jane started a duet, then rudely left. Jane: Angela left as soon as she began Moonlight Sonata.",
+            "Chartwell nega querer a Thrombey Plastics. Robert diz que as últimas palavras foram “Jane fez isso. Ela serviu minha bebida!” e que ligou da biblioteca a tarde toda. Angela: Jane começou um dueto e saiu rudemente. Jane: Angela saiu assim que ela começou Sonata ao Luar."
+        ], [
+            ["s5", "Continue", "Continuar"]
+        ]);
+
+        A("s4", "20", [
+            "Chartwell vows to find the killer. Robert: “It was Jane. She poured my last drink!” Jane calls it a lie. Chartwell says he and Robert never left the game room. Inspector Prufrock bursts in: “Everyone stay where you are!”",
+            "Chartwell jura achar o assassino. Robert: “Foi Jane. Ela serviu minha última bebida!” Jane diz que é mentira. Chartwell diz que ele e Robert nunca saíram da sala de jogos. O inspetor Prufrock entra: “Ninguém se mexa!”"
+        ], [
+            ["s5", "Continue", "Continuar"]
+        ]);
+
+        A("s5", "24", [
+            "Facts: arsenic went into the brandy between 8 and 9. Chartwell and Robert both say they stayed in the game room while Harlowe went for his last drink. Jane says she played the concert grand while Angela left ten minutes; Angela says she played the small piano while Jane left.",
+            "Fatos: o arsênico foi posto no conhaque entre 20h e 21h. Chartwell e Robert dizem que ficaram na sala de jogos enquanto Harlowe ia buscar a última bebida. Jane diz que tocou o piano de cauda enquanto Angela saiu dez minutos; Angela diz que tocou o piano menor enquanto Jane saiu."
+        ], [
+            ["s6", "Go home", "Ir para casa"]
+        ], "al");
+
+        A("s6", "25", [
+            "A note under your door: “If you want to find out who murdered Harlowe Thrombey, go to the White Horse Inn and ask for a man named Falcon.”",
+            "Um bilhete sob sua porta: “Se quer saber quem matou Harlowe Thrombey, vá ao White Horse Inn e pergunte por um homem chamado Falcon.”"
+        ], [
+            ["s9", "Check police records for Falcon", "Checar os registros da polícia"],
+            ["s10", "Go to the White Horse Inn", "Ir ao White Horse Inn"]
+        ]);
+
+        A("s17", "17–18", [
+            "You decline. Later McGee phones: Harlowe was poisoned. The greenhouse was broken into between 4:30 and 6:00, noticed by Jenny Mudge as she left Helga’s kitchen. Inspector Prufrock, big with a bushy red mustache, is in charge.",
+            "Você recusa. Depois McGee liga: Harlowe foi envenenado. A estufa foi arrombada entre 16h30 e 18h, notado por Jenny Mudge ao sair da cozinha de Helga. O inspetor Prufrock, grande, de bigode ruivo, comanda o caso."
+        ], [
+            ["s31", "Go to police headquarters", "Ir à delegacia"],
+            ["s26", "Go to the Thrombey house", "Ir à casa dos Thrombey"]
+        ]);
+
+        A("s26", "26–30", [
+            "Helga cooked with Jenny 5–6 and visited her brother 8–9; the hospital confirms. She suspects Dr. Robert, though Chartwell once told Harlowe he didn’t trust Robert. Chartwell, Robert, Angela and Jane repeat their stories; Chartwell eagerly follows you toward the pantry: “Let’s look for clues.”",
+            "Helga cozinhou com Jenny das 5 às 6 e visitou o irmão das 8 às 9; o hospital confirma. Ela suspeita do Dr. Robert, embora Chartwell tenha dito a Harlowe que desconfiava dele. Chartwell, Robert, Angela e Jane repetem suas versões; Chartwell o segue animado até a despensa: “Vamos procurar pistas.”"
+        ], [
+            ["s31", "Continue", "Continuar"]
+        ]);
+
+        A("s31", "31", [
+            "Prufrock arrives with Officer Schmidt, smirks at physician Robert about poisons, and tells you sarcastically to go home to bed.",
+            "Prufrock chega com o oficial Schmidt, zomba do médico Robert sobre venenos e manda você, sarcástico, dormir."
+        ], [
+            ["s33", "Inspect the greenhouse", "Inspecionar a estufa"],
+            ["s35", "Visit Jenkins at the hospital", "Visitar Jenkins no hospital"]
+        ]);
+
+        A("s33", "33, 37", [
+            "The door hangs open, wood gouged by large pointed shears. A small round bottle is missing from the dusty top shelf beside insecticide and rat poison. Prufrock phones Jenkins: arsenic was there—and Jane had her own key. Prints: mostly Jenkins, plus another man’s thumb and finger on the rat poison bottle.",
+            "A porta está aberta, madeira arranhada por tesouras grandes e pontudas. Um frasco redondo sumiu da prateleira empoeirada junto ao inseticida e veneno de rato. Prufrock liga a Jenkins: o arsênico estava ali — e Jane tinha chave própria. Digitais: quase todas de Jenkins, mais polegar e dedo de outro homem no frasco de veneno de rato."
+        ], [
+            ["s35", "Go to the hospital", "Ir ao hospital"]
+        ], "gh,pr");
+
+        A("s35", "35", [
+            "At 10:00 p.m. Jenkins says Mr. and Mrs. Thrombey, Chartwell (always snooping) and Angela (loved gardening) knew of the arsenic; Dr. Robert rarely visited and was never near the greenhouse.",
+            "Às 22h Jenkins diz que o casal Thrombey, Chartwell (sempre bisbilhotando) e Angela (adorava jardinagem) sabiam do arsênico; o Dr. Robert quase não visitava e nunca chegou perto da estufa."
+        ], [
+            ["s36", "Go home for the night", "Ir para casa dormir"]
+        ]);
+
+        A("s36", "36", [
+            "Next morning Jenny Mudge calls: she wants to talk at her house.",
+            "Na manhã seguinte Jenny Mudge liga: quer conversar na casa dela."
+        ], [
+            ["s39", "Investigate at the Thrombey house", "Investigar na casa dos Thrombey"],
+            ["s41", "Meet Jenny at her house", "Encontrar Jenny na casa dela"],
+            ["s42", "Sit and think", "Sentar e pensar"]
+        ]);
+
+        A("s39", "39–40", [
+            "At 9:00 the cars of Robert, Angela and Chartwell are in the driveway. Jenny shows garden shears half-hidden under Chartwell’s front seat and says the bearded man from Robert’s red car put them there. Later your flashlight finds a bottle in the shrubbery; Jenkins IDs it by its torn label.",
+            "Às 9h os carros de Robert, Angela e Chartwell estão na entrada. Jenny mostra uma tesoura escondida sob o banco de Chartwell e diz que o barbudo do carro de Robert a pôs lá. Depois sua lanterna acha um frasco no arbusto; Jenkins o identifica pelo rótulo rasgado."
+        ], [
+            ["s44", "Attend the 9 a.m. library meeting", "Ir à reunião das 9h na biblioteca"]
+        ], "sh,bo");
+
+        A("s41", "41, 46", [
+            "On her porch Jenny theorizes Harlowe killed himself to frame Jane, punish her, let Angela inherit, or prove he was right. Dr. Paul Bloom says Harlowe was healthy and not depressed, though he feared someone was out to get him. Back at the house Chartwell lets you in, then hurries to his car.",
+            "Na varanda Jenny supõe que Harlowe se matou para incriminar Jane, puni-la, deixar herança a Angela ou provar que tinha razão. O Dr. Paul Bloom diz que Harlowe estava saudável e sem depressão, mas temia que alguém o quisesse mal. Na casa, Chartwell o deixa entrar e corre ao carro."
+        ], [
+            ["s44", "Attend the library meeting", "Ir à reunião na biblioteca"]
+        ]);
+
+        A("s42", "42–43", [
+            "Jenkins phones: a man named Falcon met him at the White Horse Inn two weeks ago and offered money to murder Harlowe; Jenkins refused. Raincoat, hat, plain face, medium build, 30–40, nose like an eagle’s beak.",
+            "Jenkins liga: um homem chamado Falcon o encontrou no White Horse Inn há duas semanas e ofereceu dinheiro para matar Harlowe; ele recusou. Capa, chapéu, rosto comum, porte médio, 30–40 anos, nariz de bico de águia."
+        ], [
+            ["s9", "Check police records", "Checar registros da polícia"],
+            ["s10", "Go to the White Horse Inn", "Ir ao White Horse Inn"]
+        ], "fa");
+
+        A("s9", "47", [
+            "Records: no “Falcon,” but John J. Keane alias Henry Hawk—twice convicted of bribery, once of robbery—lives on the top floor of a six-story building.",
+            "Registros: nenhum “Falcon”, mas John J. Keane, vulgo Henry Hawk — duas condenações por suborno, uma por roubo — mora no último andar de um prédio de seis."
+        ], [
+            ["s10", "Go to the White Horse Inn", "Ir ao White Horse Inn"],
+            ["s65", "Go to Keane’s building", "Ir ao prédio de Keane"]
+        ], "ke");
+
+        A("s10", "48", [
+            "A waitress says “Mr. Falcon” (she thought his name was Hawk) sits under the clock, comes almost daily for lunch, and rents juke boxes.",
+            "Uma garçonete diz que o “Sr. Falcon” (ela achava que era Hawk) senta sob o relógio, vem quase todo dia almoçar e aluga juke-boxes."
+        ], [
+            ["e53", "Wait at the inn for Falcon", "Esperar Falcon no restaurante"],
+            ["s57", "Visit Eagle Juke Box Company", "Visitar a Eagle Juke Box Company"]
+        ]);
+
+        A("e53", "53–54", [
+            "After nearly two days the manager says Falcon left town. You call Prufrock: he watched Johnny Keane (aka Henry Falcon/Hawk), bugged a call with Dr. Robert, and won signed confessions from Robert and Angela—Keane got the poison, Angela poured it. Prufrock solved it, not you.",
+            "Após quase dois dias o gerente diz que Falcon deixou a cidade. Você liga a Prufrock: ele vigiou Johnny Keane (vulgo Henry Falcon/Hawk), grampeou uma ligação com o Dr. Robert e obteve confissões assinadas de Robert e Angela — Keane arranjou o veneno, Angela o despejou. Prufrock resolveu, não você."
+        ], 0, 0, ["R", "Prufrock Solved It", "Prufrock Resolveu"]);
+
+        A("s57", "57", [
+            "John Keane—plain face, eagle-beak nose—puffs a cigar, fiddles with a jukebox remote, says Thrombey is dead and pitches you to work for him.",
+            "John Keane — rosto comum, nariz de águia — fuma charuto, mexe num controle de juke-box, diz que Thrombey morreu e tenta contratá-lo."
+        ], [
+            ["s65", "Follow him to his building", "Segui-lo até o prédio"]
+        ], "ke");
+
+        A("s65", "65", [
+            "Keane lives on the sixth floor, Door 6A. How do you approach?",
+            "Keane mora no sexto andar, porta 6A. Como abordar?"
+        ], [
+            ["e66", "Wait outside in a curly gray wig", "Esperar do lado de fora com peruca grisalha"],
+            ["e80", "Knock and say you’re investigating the murder", "Bater e dizer que investiga o assassinato"],
+            ["s81", "Knock and bluff you have a business job", "Bater e blefar que tem um serviço"]
+        ]);
+
+        A("e66", "66", [
+            "In the disguise wig you see Dr. Robert arrive in his red sports car. Inside you spot a note: “TWA Flight 40 at 4:15” with Keane’s address. You tip off Prufrock, who arrests them at the airport.",
+            "Com a peruca você vê o Dr. Robert chegar no carro vermelho. Lá dentro vê um bilhete: “Voo TWA 40 às 16h15” com o endereço de Keane. Você avisa Prufrock, que os prende no aeroporto."
+        ], 0, 0, ["S", "Airport Arrest", "Prisão no Aeroporto"]);
+
+        A("e80", "80", [
+            "Keane pulls an automatic pistol: “Too good.” He shoots you.",
+            "Keane saca uma pistola automática: “Bom demais.” Ele atira em você."
+        ], 0, 0, ["F", "Too Good", "Bom Demais"]);
+
+        A("s81", "67, 81", [
+            "Keane laughs: Robert hired him, rushed him, and did it himself with girlfriend Angela—“the one who really got the job done.”",
+            "Keane ri: Robert o contratou, apressou e fez ele mesmo com a namorada Angela — “a que realmente fez o serviço.”"
+        ], [
+            ["e67", "Play along for 10% of half the inheritance, then go to Prufrock", "Fingir aceitar 10% da metade da herança e ir a Prufrock"],
+            ["e68", "Demand answers", "Exigir respostas"],
+            ["e82", "Grab the snub-nosed pistol on his desk and cover him", "Pegar o revólver de cano curto na mesa e render Keane"]
+        ]);
+
+        A("e67", "67", [
+            "Robert and Angela are convicted and Jane sends you a $5,000 check.",
+            "Robert e Angela são condenados e Jane lhe envia um cheque de US$ 5.000."
+        ], 0, 0, ["S", "Five Thousand Dollars", "Cinco Mil Dólares"]);
+
+        A("e68", "68", [
+            "Keane blasts the jukebox; a huge henchman attacks. You escape but are clubbed near home and wake in a leg cast—Jenny Mudge solved the case.",
+            "Keane liga o juke-box no máximo; um capanga enorme ataca. Você escapa, mas leva uma pancada perto de casa e acorda com a perna engessada — Jenny Mudge resolveu o caso."
+        ], 0, 0, ["R", "Jenny Solved It", "Jenny Resolveu"]);
+
+        A("e82", "82", [
+            "You cover Keane with his own gun and call Prufrock. The tables are turned.",
+            "Você rende Keane com a arma dele e liga a Prufrock. A situação se inverte."
+        ], 0, 0, ["S", "Tables Turned", "Jogo Virado"]);
+
+        A("s44", "44–58", [
+            "Prufrock’s alarm didn’t go off, so he’s late. Chartwell says Harlowe screamed under five minutes after leaving the game room and claims he saw Robert running from the greenhouse toward the front door. Robert snaps they were in the game room all evening, repeats the dying words blaming Jane, and insists he made calls all afternoon.",
+            "O despertador de Prufrock não tocou e ele se atrasa. Chartwell diz que Harlowe gritou menos de cinco minutos depois de sair da sala de jogos e afirma ter visto Robert correndo da estufa para a porta. Robert retruca que estavam na sala de jogos a noite toda, repete as palavras culpando Jane e insiste que ligou da biblioteca a tarde toda."
+        ], [
+            ["s59", "Call Jenny Mudge", "Ligar para Jenny Mudge"],
+            ["s75", "Prufrock catches up with you", "Prufrock o alcança"]
+        ]);
+
+        A("s59", "59–64", [
+            "Jenny vouches for Helga (kitchen 4:30–6:00) and agrees Jenkins was in the hospital. She measures the greenhouse pry marks with a ruler: they match the shears in Chartwell’s car. Angela says she was at Dr. Marlowe’s dentist 5–6; the nurse confirms the cleaning, booked the day before at that exact time. Whom should Jenny trail?",
+            "Jenny confirma Helga (cozinha 16h30–18h) e que Jenkins estava no hospital. Ela mede as marcas na estufa com régua: combinam com a tesoura do carro de Chartwell. Angela diz que estava no dentista Dr. Marlowe das 17h às 18h; a enfermeira confirma a limpeza, marcada na véspera naquele horário exato. Quem Jenny deve seguir?"
+        ], [
+            ["s95", "Chartwell", "Chartwell"],
+            ["e97", "Robert", "Robert"],
+            ["s99", "Jane", "Jane"],
+            ["s100", "Angela", "Angela"]
+        ], "de");
+
+        A("s95", "95–96", [
+            "Jenny may be out until late afternoon. You hold what you have and return to the case file.",
+            "Jenny pode ficar fora até o fim da tarde. Você reúne o que tem e volta ao arquivo do caso."
+        ], [H]);
+
+        A("e97", "71, 97", [
+            "Jenny’s dad says she solved it after hearing Robert and Angela whisper in a movie theater about a “perfect crime.” Jenny gets the credit.",
+            "O pai de Jenny diz que ela resolveu depois de ouvir Robert e Angela sussurrarem num cinema sobre um “crime perfeito”. Jenny fica com o crédito."
+        ], 0, 0, ["R", "Perfect Crime", "Crime Perfeito"]);
+
+        A("s99", "72, 99", [
+            "Jenny’s father says Jane’s lawyer visited a couple of times and Jane looks worried.",
+            "O pai de Jenny diz que o advogado de Jane visitou duas vezes e que Jane parece preocupada."
+        ], [H]);
+
+        A("s100", "73, 100", [
+            "Jenny taped Angela practicing Moonlight Sonata all day; her music teacher says Angela is just a beginner.",
+            "Jenny gravou Angela ensaiando Sonata ao Luar o dia todo; a professora diz que Angela é só iniciante."
+        ], [H], "pi");
+
+        A("s75", "75–79", [
+            "Prufrock warns you to stop interfering. You spot Jane with a short man in a gray pin-striped suit—her lawyer, Mr. Gilliam Prem—who explains Harlowe’s will splits everything among Jane, Angela and Chartwell unless a murderer is caught. At home a note from Henry Falcon invites you to 5:00 under the clock. He hands you an opened letter to Mr. Richard Kent on Jane’s stationery: “Harlowe will be out of the way in only a few days. I will call you as soon as the deed is done.”",
+            "Prufrock manda você parar de atrapalhar. Você vê Jane com um homem baixo de terno cinza risca de giz — o advogado Gilliam Prem — que explica que o testamento divide tudo entre Jane, Angela e Chartwell, a menos que se prenda um assassino. Em casa, um bilhete de Henry Falcon marca às 17h sob o relógio. Ele entrega uma carta aberta ao Sr. Richard Kent em papel de Jane: “Harlowe sairá do caminho em poucos dias. Ligarei assim que o serviço for feito.”"
+        ], [
+            ["s83", "Phone Jane", "Ligar para Jane"],
+            ["s89", "False lead: return to the Thrombey house", "Pista falsa: voltar à casa dos Thrombey"],
+            ["e103", "It proves Jane is the murderer", "Isso prova que Jane é a assassina"]
+        ], "wi");
+
+        A("s83", "83, 92", [
+            "Prem calls it a fake; Richard Kent has been in Japan for a month. Handwriting expert Marie Furno compares it with Helga’s signature under a magnifying glass: a very clever forgery meant to frame Jane.",
+            "Prem diz que é falsa; Richard Kent está no Japão há um mês. A perita Marie Furno compara com a assinatura de Helga com uma lupa: falsificação muito esperta para incriminar Jane."
+        ], [
+            ["e93", "Give the letter to Prufrock", "Entregar a carta a Prufrock"],
+            ["e105", "Use it to prove Robert lied", "Usar para provar que Robert mentiu"],
+            H
+        ], "fo");
+
+        A("e93", "93", [
+            "Prufrock takes the letter—and spills coffee all over it. The evidence is ruined and the case stays unsolved.",
+            "Prufrock pega a carta — e derrama café nela. A prova se perde e o caso fica sem solução."
+        ], 0, 0, ["F", "Coffee Spill", "Café Derramado"]);
+
+        A("s89", "85–90", [
+            "Prufrock speeds off after Chartwell, thinking the shears solve it; you realize someone else could have planted them. In the library someone holds a gun to your back, ties you to a chair, blindfolds you with a towel and searches Harlowe’s desk.",
+            "Prufrock sai de sirene ligada atrás de Chartwell, achando que as tesouras resolvem; você nota que outro pode tê-las plantado. Na biblioteca alguém aponta uma arma às suas costas, amarra você a uma cadeira, venda com uma toalha e vasculha a mesa de Harlowe."
+        ], [
+            ["e87", "Rip off the blindfold", "Arrancar a venda"],
+            ["e90", "Sit quietly", "Ficar quieto"]
+        ]);
+
+        A("e87", "87", [
+            "A blow to the head. You wake in hospital with a note: “Drop this case or next time you’ll end up in the cemetery.”",
+            "Uma pancada na cabeça. Você acorda no hospital com um bilhete: “Largue este caso ou da próxima vez irá para o cemitério.”"
+        ], 0, 0, ["C", "Warning Note", "Bilhete de Aviso"]);
+
+        A("e90", "90", [
+            "You rip off the blindfold: Dr. Robert is held at gunpoint by a policeman, Jenny Mudge smiling nearby. Prufrock handcuffs Robert, who blames Jane.",
+            "Você arranca a venda: o Dr. Robert está sob a mira de um policial, Jenny Mudge sorrindo por perto. Prufrock algema Robert, que culpa Jane."
+        ], 0, 0, ["R", "Prufrock’s Arrest", "Prisão por Prufrock"]);
+
+        A("s101", "101", [
+            "You review the case. Where next?",
+            "Você revê o caso. Para onde agora?"
+        ], [
+            ["s110", "Greenhouse lab report", "Laudo do laboratório"],
+            ["s111", "Talk to Chartwell", "Falar com Chartwell"],
+            ["s114", "Talk to Jane", "Falar com Jane"],
+            ["s116", "Hear Prufrock’s logic", "Ouvir a lógica de Prufrock"],
+            ["s117", "Ask Prem", "Perguntar a Prem"],
+            ["e112", "Trust Angela privately", "Confiar em Angela a sós"],
+            ["e115", "Hear Jenny’s deduction", "Ouvir a dedução de Jenny"],
+            ["s107", "Gather everyone in the library", "Reunir todos na biblioteca"],
+            ["e119", "Give up", "Desistir"]
+        ]);
+
+        A("s110", "110", [
+            "Lab: Jenkins’ prints; Jane’s on a paint can; Robert’s thumb and fingers on the rat poison bottle; Chartwell’s on a magnifying glass.",
+            "Laboratório: digitais de Jenkins; de Jane numa lata de tinta; polegar e dedos de Robert no frasco de veneno de rato; de Chartwell numa lupa."
+        ], [H], "lb");
+
+        A("s111", "111", [
+            "Chartwell eagerly insists he saw Robert running from the greenhouse and urges you to arrest him.",
+            "Chartwell insiste que viu Robert correndo da estufa e pede que o prenda."
+        ], [H]);
+
+        A("s114", "114", [
+            "Jane insists Angela left the music room as soon as the sonata began, and denies writing any letter.",
+            "Jane insiste que Angela saiu da sala de música quando a sonata começou e nega ter escrito qualquer carta."
+        ], [H]);
+
+        A("s116", "116", [
+            "Prufrock’s logic contradicts itself and ends up eliminating everyone as a suspect.",
+            "A lógica de Prufrock se contradiz e acaba eliminando todos os suspeitos."
+        ], [H]);
+
+        A("s117", "117", [
+            "Prem notes Angela is only a beginner at Moonlight Sonata.",
+            "Prem observa que Angela é só iniciante em Sonata ao Luar."
+        ], [H], "pi");
+
+        A("e112", "112–113", [
+            "Angela leads you aside—and springs a trap with a .45 pistol. You trusted the wrong person.",
+            "Angela leva você de lado — e arma uma cilada com uma pistola .45. Você confiou na pessoa errada."
+        ], 0, 0, ["F", "The .45 Trap", "A Cilada da .45"]);
+
+        A("e115", "115", [
+            "Jenny deduces the truth and offers you a detective partnership. You accept.",
+            "Jenny deduz a verdade e propõe uma parceria de detetives. Você aceita."
+        ], 0, 0, ["S", "Partners in Crime-Solving", "Parceiros na Solução"]);
+
+        A("e119", "119", [
+            "You give up. Harlowe Thrombey’s killer walks free.",
+            "Você desiste. O assassino de Harlowe Thrombey fica livre."
+        ], 0, 0, ["F", "Case Abandoned", "Caso Abandonado"]);
+
+        A("s107", "107", [
+            "You gather everyone in the library with Prufrock. How do you play it?",
+            "Você reúne todos na biblioteca com Prufrock. Como jogar?"
+        ], [
+            ["e103", "Have Jenny check the small piano’s keys", "Pedir a Jenny que examine as teclas do piano pequeno"],
+            ["e105", "Prove the letter is a forgery", "Provar que a carta é falsa"],
+            ["e121", "Pull out a cassette and bluff", "Sacar uma fita e blefar"],
+            ["e122", "Go home and dial Prufrock’s number", "Ir para casa e ligar a Prufrock"]
+        ]);
+
+        A("e103", "103–104", [
+            "Jenny finds no fingerprints on the small piano’s keys. Angela confesses: Robert took the arsenic from the greenhouse and she poured it into the brandy.",
+            "Jenny não acha digitais nas teclas do piano pequeno. Angela confessa: Robert pegou o arsênico na estufa e ela o despejou no conhaque."
+        ], 0, 0, ["S", "Angela Confesses", "Angela Confessa"]);
+
+        A("e105", "105", [
+            "The forged letter shows Robert lied about Harlowe’s dying words. Since he blamed Jane, he must have given the arsenic to Angela.",
+            "A carta falsa mostra que Robert mentiu sobre as últimas palavras de Harlowe. Como culpou Jane, ele deve ter dado o arsênico a Angela."
+        ], 0, 0, ["S", "Forgery Exposed", "Falsificação Exposta"]);
+
+        A("e121", "121", [
+            "You bluff that the cassette recorded the music room all evening, proving only Jane played. Angela screams that Robert got the greenhouse arsenic for her; Prufrock pins Robert. Jane notes Harlowe planned a Hawaii wedding trip for them. The tape is just an old Beatles recording.",
+            "Você blefa que a fita gravou a sala de música a noite toda, provando que só Jane tocou. Angela grita que Robert pegou o arsênico da estufa para ela; Prufrock prende Robert. Jane diz que Harlowe planejava uma viagem de núpcias ao Havaí para eles. A fita é só uma gravação antiga dos Beatles."
+        ], 0, 0, ["S", "The Beatles Bluff", "O Blefe dos Beatles"]);
+
+        A("e122", "122", [
+            "At home you dial Prufrock’s special number and explain exactly how Harlowe Thrombey was murdered.",
+            "Em casa você disca o número especial de Prufrock e explica exatamente como Harlowe Thrombey foi assassinado."
+        ], 0, 0, ["S", "The Full Explanation", "A Explicação Completa"]);
+
+        const HM = {
+            en: {
+                case: "Case File No. 1",
+                t1: "Who Killed Harlowe Thrombey?",
+                sub: "A detective gamebook. Your choices decide the outcome.",
+                play: "Play",
+                cont: "Continue investigation",
+                new: "New game",
+                end: "Endings discovered",
+                how: "How to play",
+                hw: "Read the scene, pick your next move and note clues in your notebook. Use Step Back to undo your last choice. Progress and endings are saved on this device.",
+                home: "Home",
+                light: "Light",
+                dark: "Dark",
+                ep: "Endings by type",
+                cr: "Credits",
+                ct: "Game Creators",
+                cs: "Project for the English class at Colégio ENIAC",
+                pf: "Teacher: Fellipe Lemos",
+                bh: "Back to home",
+                cf: "Erase all progress, clues and discovered endings and start over?",
+                cy: "Yes, erase everything",
+                cn: "Cancel"
+            },
+
+            pt: {
+                case: "Arquivo do Caso Nº 1",
+                t1: "Quem Matou Harlowe Thrombey?",
+                sub: "Um livro-jogo de detetive. Suas escolhas decidem o desfecho.",
+                play: "Jogar",
+                cont: "Continuar investigação",
+                new: "Novo jogo",
+                end: "Finais descobertos",
+                how: "Como jogar",
+                hw: "Leia a cena, escolha o próximo passo e anote as pistas no caderno. Use Voltar para desfazer a última escolha. Progresso e finais ficam salvos neste aparelho.",
+                home: "Início",
+                light: "Claro",
+                dark: "Escuro",
+                ep: "Finais por tipo",
+                cr: "Créditos",
+                ct: "Criadores do jogo",
+                cs: "Trabalho da disciplina de Inglês do Colégio ENIAC",
+                pf: "Professor: Fellipe Lemos",
+                bh: "Voltar ao início",
+                cf: "Apagar todo o progresso, pistas e finais descobertos e começar de novo?",
+                cy: "Sim, apagar tudo",
+                cn: "Cancelar"
+            }
+        };
+
+        let S0 = {
+            id: "s0",
+            h: [],
+            cl: [],
+            en: [],
+            lang: "en",
+            tab: 0,
+            view: "home",
+            theme: null
+        };
+
+        let S = S0;
+
+        try {
+            S = Object.assign({}, S0, JSON.parse(localStorage.getItem("harlowe") || "{}"));
+        } catch (e) {}
+
+        if (!SC[S.id]) S = S0;
+
+        if (!S.theme) {
+            S.theme = matchMedia("(prefers-color-scheme:dark)").matches
+                ? "dark"
+                : "light";
+        }
+
+        const $ = i => document.getElementById(i);
+        let newC = [];
+
+        const save = () => {
+            try {
+                localStorage.setItem("harlowe", JSON.stringify(S));
+            } catch (e) {}
+        };
+
+        function visit() {
+            newC = [];
+
+            const s = SC[S.id];
+
+            s.k.forEach(k => {
+                if (!S.cl.includes(k)) {
+                    S.cl.push(k);
+                    newC.push(k);
+                }
+            });
+
+            if (s.e && !S.en.includes(S.id)) {
+                S.en.push(S.id);
+            }
+        }
+
+        function go(t) {
+            S.h.push(S.id);
+            S.id = t;
+
+            visit();
+            save();
+            render();
+
+            scrollTo(0, 0);
+        }
+
+        function lg() {
+            return S.lang === "pt" ? 1 : 0;
+        }
+
+        function render() {
+            chrome();
+
+            if (S.view === "home") return home();
+            if (S.view === "credits") return credits();
+
+            document.body.classList.remove("home");
+
+            const L = tr[S.lang];
+            const i = lg();
+            const s = SC[S.id];
+
+            document.documentElement.lang = S.lang;
+
+            $("ti").textContent = L.ti;
+            $("bk").textContent = L.bk;
+            $("rs").textContent = L.rs;
+            $("nb").textContent = L.nb;
+            $("cl").textContent = L.cl;
+
+            $("bk").disabled = !S.h.length;
+            $("bk").style.opacity = S.h.length ? 1 : .4;
+
+            $("le").classList.toggle("on", !i);
+            $("lp").classList.toggle("on", !!i);
+
+            let h = '<div class="card"><span class="pg">' + L.pg + " " + s.p + "</span>";
+
+            if (s.e) {
+                h += '<span class="badge ' + s.e[0] + '">' +
+                    L.ty[s.e[0]] + " · " + s.e[1 + i] +
+                    "</span>";
+            }
+
+            h += "<p>" + s.t[i] + "</p>";
+
+            newC.forEach(k => {
+                h += '<div class="clue">' + L.new + CL[k][i] + "</div>";
+            });
+
+            if (s.e) {
+                h += "<p><i>" + L.found + S.en.length + "/" +
+                    Object.keys(SC).filter(k => SC[k].e).length +
+                    "</i></p>";
+            }
+
+            s.c.forEach(c => {
+                h += '<button class="ch" data-to="' + c[0] + '">' +
+                    c[1 + i] +
+                    "</button>";
+            });
+
+            $("m").innerHTML = h + "</div>";
+
+            $("m").querySelectorAll(".ch").forEach(b => {
+                b.onclick = () => go(b.dataset.to);
+            });
+
+            tabs();
+        }
+
+        function tabs() {
+            const L = tr[S.lang];
+            const i = lg();
+
+            $("tb").innerHTML = L.t.map((x, n) =>
+                '<button class="' + (S.tab === n ? "on" : "") +
+                '" data-n="' + n + '">' + x + "</button>"
+            ).join("");
+
+            $("tb").querySelectorAll("button").forEach(b => {
+                b.onclick = () => {
+                    S.tab = +b.dataset.n;
+                    save();
+                    tabs();
+                };
+            });
+
+            let h = "";
+
+            if (S.tab === 0) {
+                h = S.cl.length
+                    ? S.cl.map(k =>
+                        '<div class="it"><b>&gt;</b> ' + CL[k][i] + "</div>"
+                    ).join("")
+                    : '<div class="it">' + L.none + "</div>";
+            }
+
+            if (S.tab === 1) {
+                h = CH.map(c =>
+                    '<div class="it"><b>' + c[0] + "</b><br>" +
+                    c[1 + i] +
+                    "</div>"
+                ).join("");
+            }
+
+            if (S.tab === 2) {
+                h = Object.keys(SC)
+                    .filter(k => SC[k].e)
+                    .map(k => {
+                        const e = SC[k].e;
+                        const f = S.en.includes(k);
+
+                        return '<div class="it' + (f ? "" : " dim") + '">' +
+                            (f
+                                ? '<span class="badge ' + e[0] +
+                                  '" style="margin:0 6px 0 0">' + e[0] +
+                                  "</span>" + e[1 + i] +
+                                  " <small>(" + L.pg + " " + SC[k].p +
+                                  ") — " + L.ty[e[0]] + "</small>"
+                                : "[ ??? ]") +
+                            "</div>";
+                    }).join("") +
+                    '<button class="ch" id="ra" style="text-align:center">' +
+                    L.rst +
+                    "</button>";
+            }
+
+            $("tc").innerHTML = h;
+
+            if ($("ra")) {
+                $("ra").onclick = () => ask(() => {
+                    $("dr").classList.remove("open");
+                    wipe(S.view);
+                });
+            }
+        }
+
+        $("bk").onclick = () => {
+            if (S.h.length) {
+                S.id = S.h.pop();
+                newC = [];
+
+                save();
+                render();
+            }
+        };
+
+        $("rs").onclick = () => ask(() => wipe("game"));
+
+        $("nb").onclick = () => $("dr").classList.toggle("open");
+        $("cl").onclick = () => $("dr").classList.remove("open");
+
+        $("le").onclick = () => {
+            S.lang = "en";
+            save();
+            render();
+        };
+
+        $("lp").onclick = () => {
+            S.lang = "pt";
+            save();
+            render();
+        };
+
+        $("th").onclick = () => {
+            S.theme = S.theme === "dark" ? "light" : "dark";
+            save();
+            render();
+        };
+
+        $("hm").onclick = () => {
+            $("dr").classList.remove("open");
+            S.view = "home";
+
+            save();
+            render();
+
+            scrollTo(0, 0);
+        };
+
+        function ask(cb) {
+            const H = HM[S.lang];
+
+            $("dq").textContent = H.cf;
+            $("dy").textContent = H.cy;
+            $("dn").textContent = H.cn;
+
+            $("dlg").hidden = false;
+
+            $("dy").onclick = () => {
+                $("dlg").hidden = true;
+                cb();
+            };
+
+            $("dn").onclick = () => {
+                $("dlg").hidden = true;
+            };
+        }
+
+        function wipe(v) {
+            S = {
+                id: "s0",
+                h: [],
+                cl: [],
+                en: [],
+                lang: S.lang,
+                theme: S.theme,
+                tab: 0,
+                view: v
+            };
+
+            newC = [];
+
+            visit();
+            save();
+            render();
+
+            scrollTo(0, 0);
+        }
+
+        function chrome() {
+            const L = tr[S.lang];
+            const H = HM[S.lang];
+
+            document.documentElement.lang = S.lang;
+            document.documentElement.dataset.theme = S.theme;
+
+            $("ti").textContent = L.ti;
+            $("bk").textContent = L.bk;
+            $("rs").textContent = L.rs;
+            $("nb").textContent = L.nb;
+            $("hm").textContent = H.home;
+
+            $("th").textContent = S.theme === "dark"
+                ? H.light
+                : H.dark;
+
+            $("cl").textContent = L.cl;
+
+            $("le").classList.toggle("on", S.lang === "en");
+            $("lp").classList.toggle("on", S.lang === "pt");
+        }
+
+        const CR = [
+            "Gustavo Henrique",
+            "Josué Andrade",
+            "Erick de Menezes",
+            "Tiago Luiz",
+            "André Lourenço",
+            "Henrique Ferraz",
+            "Isaac Israel",
+            "Lucas do Nascimento",
+            "Leonardo Toppa"
+        ];
+
+        function credits() {
+            document.body.classList.add("home");
+
+            const H = HM[S.lang];
+
+            $("m").innerHTML =
+                '<div class="card hero">' +
+                    '<div class="stamp">' + H.cr + '</div>' +
+                    '<h2>' + H.t1 + '</h2>' +
+                    '<div class="rule"></div>' +
+                    '<p class="sub" style="font-style:normal;font-family:Courier New,monospace">' +
+                        '<b>' + H.ct + '</b>' +
+                    '</p>' +
+                    CR.map(n => '<div class="it">' + n + '</div>').join('') +
+                    '<div class="rule"></div>' +
+                    '<p>' + H.cs + '</p>' +
+                    '<p><b>' + H.pf + '</b></p>' +
+                    '<button class="ch big" id="cb">' + H.bh + '</button>' +
+                '</div>';
+
+            $("cb").onclick = () => {
+                S.view = "home";
+
+                save();
+                render();
+
+                scrollTo(0, 0);
+            };
+
+            tabs();
+        }
+
+        function home() {
+            document.body.classList.add("home");
+
+            const H = HM[S.lang];
+            const L = tr[S.lang];
+
+            const E = Object.keys(SC).filter(k => SC[k].e);
+            const f = E.filter(k => S.en.includes(k)).length;
+            const cont = S.id !== "s0" || S.h.length;
+
+            let h =
+                '<div class="card hero">' +
+                    '<div class="stamp">' + H.case + '</div>' +
+                    '<h2>' + H.t1 + '</h2>' +
+                    '<p class="sub">' + H.sub + '</p>' +
+                    '<div class="rule"></div>' +
+
+                    (cont
+                        ? '<button class="ch big" id="hc">' + H.cont + '</button>'
+                        : '') +
+
+                    '<button class="ch big" id="hn">' +
+                        (cont ? H.new : H.play) +
+                    '</button>' +
+
+                    '<button class="ch" id="he">' +
+                        H.end + ' (' + f + '/' + E.length + ')' +
+                    '</button>' +
+
+                    '<button class="ch" id="hh">' + H.how + '</button>' +
+                    '<button class="ch" id="hr">' + H.cr + '</button>' +
+
+                    '<p class="how" id="hx" hidden>' + H.hw + '</p>' +
+                '</div>';
+
+            h +=
+                '<div class="card" style="margin-top:16px;text-align:center">' +
+                    '<b style="font-family:Courier New,monospace">' + H.ep + '</b>' +
+                    '<div class="prog"><i style="width:' +
+                        Math.round(100 * f / E.length) +
+                    '%"></i></div>' +
+
+                    '<div class="chips">' +
+                        ["S", "R", "C", "F"].map(t => {
+                            const a = E.filter(k => SC[k].e[0] === t);
+
+                            return '<span class="badge ' + t + '">' +
+                                L.ty[t] + ' ' +
+                                a.filter(k => S.en.includes(k)).length +
+                                '/' + a.length +
+                            '</span>';
+                        }).join('') +
+                    '</div>' +
+                '</div>';
+
+            $("m").innerHTML = h;
+
+            $("hc") && ($("hc").onclick = () => {
+                S.view = "game";
+
+                save();
+                render();
+
+                scrollTo(0, 0);
+            });
+
+            $("hn").onclick = () => {
+                if (cont) {
+                    ask(() => wipe("game"));
+                } else {
+                    S.view = "game";
+
+                    save();
+                    render();
+
+                    scrollTo(0, 0);
+                }
+            };
+
+            $("he").onclick = () => {
+                S.tab = 2;
+
+                tabs();
+                $("dr").classList.add("open");
+            };
+
+            $("hh").onclick = () => {
+                $("hx").hidden = !$("hx").hidden;
+            };
+
+            $("hr").onclick = () => {
+                S.view = "credits";
+
+                save();
+                render();
+
+                scrollTo(0, 0);
+            };
+
+            tabs();
+        }
+
+        visit();
+        render();
+    </script>
+</body>
+</html>
