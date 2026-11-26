@@ -162,7 +162,7 @@ $("hm").onclick=()=>{$("dr").classList.remove("open");S.view="home";save();rende
 function ask(cb){const H=HM[S.lang];$("dq").textContent=H.cf;$("dy").textContent=H.cy;$("dn").textContent=H.cn;$("dlg").hidden=false;$("dy").onclick=()=>{$("dlg").hidden=true;cb()};$("dn").onclick=()=>{$("dlg").hidden=true}}
 function wipe(v){S={id:"s0",h:[],cl:[],en:[],lang:S.lang,theme:S.theme,tab:0,view:v};newC=[];visit();save();render();scrollTo(0,0)}
 function chrome(){const L=tr[S.lang],H=HM[S.lang];document.documentElement.lang=S.lang;document.documentElement.dataset.theme=S.theme;$("ti").textContent=L.ti;$("bk").textContent=L.bk;$("rs").textContent=L.rs;$("nb").textContent=L.nb;$("hm").textContent=H.home;$("th").textContent=S.theme==="dark"?H.light:H.dark;$("cl").textContent=L.cl;$("le").classList.toggle("on",S.lang==="en");$("lp").classList.toggle("on",S.lang==="pt")}
-const CR=["Gustavo Henrique","Josué Andrade","Erick de Menezes","Tiago Luiz","André Lourenço","Henrique Ferraz","Isaac Israel","Lucas do Nascimento"];
+const CR=["Gustavo Henrique","Josué Andrade","Erick de Menezes","Tiago Luiz","André Lourenço","Henrique Ferraz","Isaac Israel","Lucas do Nascimento", "Leonardo Toppa"];
 function credits(){document.body.classList.add("home");const H=HM[S.lang];
 $("m").innerHTML='<div class="card hero"><div class="stamp">'+H.cr+'</div><h2>'+H.t1+'</h2><div class="rule"></div><p class="sub" style="font-style:normal;font-family:Courier New,monospace"><b>'+H.ct+'</b></p>'+CR.map(n=>'<div class="it">'+n+'</div>').join('')+'<div class="rule"></div><p>'+H.cs+'</p><p><b>'+H.pf+'</b></p><button class="ch big" id="cb">'+H.bh+'</button></div>';
 $("cb").onclick=()=>{S.view="home";save();render();scrollTo(0,0)};tabs()}
